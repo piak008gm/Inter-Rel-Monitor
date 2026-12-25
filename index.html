@@ -153,22 +153,22 @@ function openCountry(code) {
   box.append(small,bold,note);econGrid.appendChild(box);
  });
  const strategicRows=[
-  ["รายจ่ายทางทหาร (% GDP)",economic.militaryExpenditure,"% GDP"],
-  ["การส่งออกสินค้าและบริการ",economic.exports,"% GDP"],
-  ["การนำเข้าสินค้าและบริการ",economic.imports,"% GDP"],
-  ["การค้าโดยรวม",economic.trade,"% GDP"],
-  ["เงินลงทุนโดยตรงจากต่างประเทศสุทธิ (FDI)",economic.fdiNetInflows,"US$"]
+  ["รายจ่ายทางทหาร (% GDP)",economic.militaryExpenditure,"% GDP","World Bank · SIPRI"],
+  ["การส่งออกสินค้าและบริการ",economic.exports,"% GDP","World Bank"],
+  ["การนำเข้าสินค้าและบริการ",economic.imports,"% GDP","World Bank"],
+  ["การค้าโดยรวม",economic.trade,"% GDP","World Bank"],
+  ["เงินลงทุนโดยตรงจากต่างประเทศสุทธิ (FDI)",economic.fdiNetInflows,"US$","World Bank · IMF"]
  ];
  const strategicGrid=document.getElementById("strategicEconomicFields");strategicGrid.replaceChildren();
- strategicRows.forEach(([label,item,unit])=>{
+ strategicRows.forEach(([label,item,unit,source])=>{
   const box=document.createElement("div");box.className="field";
   const small=document.createElement("small"),bold=document.createElement("b"),note=document.createElement("small");
   small.textContent=label;
   if(item&&item.value!==null&&item.value!==undefined){
    const value=Number(item.value);
    bold.textContent=(Number.isFinite(value)?value.toLocaleString("en-US",{maximumFractionDigits:2}):"ไม่มีข้อมูล")+" "+unit;
-   note.textContent="ปีข้อมูล "+(item.year||"ไม่ระบุ")+" · World Bank";
-  } else {bold.textContent="ไม่มีข้อมูล";note.textContent="World Bank ยังไม่มีค่าที่เผยแพร่";}
+   note.textContent="ปีข้อมูล "+(item.year||"ไม่ระบุ")+" · "+source;
+  } else {bold.textContent="ไม่มีข้อมูล";note.textContent=source+" ยังไม่มีค่าที่เผยแพร่";}
   box.append(small,bold,note);strategicGrid.appendChild(box);
  });
  const dimensionList=document.getElementById("dimensionList");dimensionList.replaceChildren();
