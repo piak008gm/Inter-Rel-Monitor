@@ -2,90 +2,294 @@
 <html lang="th">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#08172b"><meta name="description" content="Inter-Rel Monitor — Global relationship and geopolitical situation monitoring">
-<title>Inter-Rel Monitor</title>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<meta name="theme-color" content="#08172b">
+<title>Inter-Rel Monitor | V1</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <style>
-:root{--navy:#08172b;--navy2:#102744;--blue:#2463a6;--gold:#d5ad61;--bg:#f3f6fa;--ink:#17283d;--muted:#718096;--line:#e2e8f0;--white:#fff;--green:#23856d;--red:#bd5b55}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,"Noto Sans Thai",Tahoma,Arial,sans-serif}button,select,input{font:inherit}.shell{min-height:100vh;display:grid;grid-template-columns:248px 1fr}.side{background:var(--navy);color:#dce7f5;padding:22px 16px;display:flex;flex-direction:column;gap:24px}.brand{display:flex;align-items:center;gap:12px;padding:2px 8px 20px;border-bottom:1px solid #29405c}.brandmark{width:38px;height:38px;border:1px solid var(--gold);border-radius:10px;display:grid;place-items:center;color:var(--gold);font-weight:800;font-size:17px}.brand b{display:block;color:#fff;font-size:15px;letter-spacing:.3px}.brand small{color:#91a5bd;font-size:10px;letter-spacing:1.2px}.navlabel{color:#7288a3;font-size:10px;letter-spacing:1.5px;padding:0 10px;text-transform:uppercase}.nav{display:grid;gap:6px}.nav button{border:0;background:transparent;color:#aebfd2;text-align:left;padding:11px 12px;border-radius:8px;cursor:pointer;display:flex;gap:12px;align-items:center}.nav button.active,.nav button:hover{background:#183553;color:#fff}.nav .ico{width:18px;text-align:center;color:var(--gold)}.sidefoot{margin-top:auto;border-top:1px solid #29405c;padding:16px 8px;color:#91a5bd;font-size:11px}.sidefoot strong{display:block;color:#dce7f5;font-weight:500;margin-bottom:4px}.main{min-width:0}.topbar{height:68px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px;gap:12px}.crumb{font-size:12px;color:var(--muted)}.crumb b{color:var(--ink);font-weight:650}.topright{display:flex;align-items:center;gap:12px}.status{font-size:11px;color:#58736d;background:#edf7f3;border:1px solid #d6ebe2;padding:5px 9px;border-radius:20px}.avatar{width:32px;height:32px;border-radius:50%;background:#e9eef5;color:#26476b;display:grid;place-items:center;font-weight:700}.content{padding:26px 28px 32px;max-width:1700px;margin:auto}.pagehead{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:22px}.eyebrow{color:var(--blue);font-size:10px;letter-spacing:1.8px;font-weight:700}.pagehead h1{margin:5px 0 4px;font-size:25px;letter-spacing:-.4px;color:#12263e}.pagehead p{margin:0;color:var(--muted);font-size:12px}.date{font-size:11px;color:#62748a;border:1px solid var(--line);background:#fff;border-radius:7px;padding:8px 11px;white-space:nowrap}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}.stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:15px 17px;min-height:92px}.statlabel{font-size:11px;color:var(--muted)}.statrow{display:flex;align-items:end;justify-content:space-between;margin-top:6px}.statval{font-size:25px;font-weight:700;color:#142a44;line-height:1.1}.statnote{font-size:10px;color:#8b9aab}.layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(280px,.8fr);gap:16px}.panel{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}.panelhead{padding:15px 17px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}.panelhead h2{margin:0;font-size:13px;color:#1b304a}.panelhead p{margin:3px 0 0;color:var(--muted);font-size:10px}.tools{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.tools select,.tools input{border:1px solid var(--line);border-radius:6px;padding:7px 9px;color:#33485f;background:#fff;font-size:11px;max-width:150px}.mapwrap{position:relative;height:490px;background:#eaf0f5}#map{height:100%;width:100%;z-index:1}.maplegend{position:absolute;z-index:500;bottom:13px;left:13px;background:#fff;padding:10px 12px;border:1px solid #dfe6ee;border-radius:8px;box-shadow:0 2px 10px #14263a12;font-size:10px;display:grid;gap:5px}.legendrow{display:flex;align-items:center;gap:7px}.dot{width:8px;height:8px;border-radius:50%}.mapnote{position:absolute;right:12px;bottom:12px;z-index:500;background:#fff9;border:1px solid #dfe6ee;border-radius:6px;padding:5px 8px;color:#65778b;font-size:9px}.rightcol{display:grid;gap:16px;align-content:start}.relbody{padding:15px 17px}.countryrow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #eef1f5}.countryrow:last-child{border:0}.flag{width:30px;height:24px;border-radius:4px;background:#edf1f6;display:grid;place-items:center;font-size:17px}.countryname{flex:1}.countryname b{display:block;font-size:11px}.countryname small{font-size:10px;color:var(--muted)}.score{font-weight:700;font-size:12px;min-width:35px;text-align:right}.positive{color:var(--green)}.negative{color:var(--red)}.neutral{color:#8b7953}.bar{height:4px;background:#edf1f5;border-radius:5px;margin-top:5px;overflow:hidden}.bar span{display:block;height:100%;border-radius:5px}.event{padding:12px 17px;border-bottom:1px solid #eef1f5;display:flex;gap:10px}.event:last-child{border:0}.eventtime{font-size:9px;color:#8493a5;min-width:48px;padding-top:2px}.eventbody b{display:block;font-size:11px;font-weight:650}.eventbody small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.tag{display:inline-block;font-size:9px;border-radius:4px;padding:2px 6px;background:#f2f5f8;color:#63748a;margin-top:5px}.notice{background:#fff8e9;border:1px solid #f0dfb8;color:#78633b;border-radius:8px;padding:11px 13px;font-size:10px;margin-top:16px}.footer{text-align:right;color:#8a98a8;font-size:10px;margin-top:18px}.view{display:none}.view.active{display:block}.countrygrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.countrycard{background:#fff;border:1px solid var(--line);border-radius:9px;padding:15px}.countrycard h3{margin:0 0 5px;font-size:13px}.countrycard p{margin:0;color:var(--muted);font-size:10px}.dimension{display:flex;justify-content:space-between;font-size:10px;margin-top:10px}.dimension b{color:#314c6b}.empty{padding:40px;text-align:center;color:var(--muted)}.mobilemenu{display:none;border:0;background:transparent;font-size:20px;color:var(--ink)}
-@media(max-width:1000px){.shell{grid-template-columns:210px 1fr}.layout{grid-template-columns:1fr}.rightcol{grid-template-columns:1fr 1fr}.mapwrap{height:430px}.countrygrid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:700px){.shell{display:block}.side{position:fixed;z-index:1000;inset:0 auto 0 0;width:260px;transform:translateX(-105%);transition:transform .22s;box-shadow:10px 0 30px #07162a35}.side.open{transform:translateX(0)}.mobilemenu{display:block}.topbar{padding:0 14px;height:58px}.content{padding:18px 13px}.pagehead{align-items:flex-start}.pagehead h1{font-size:21px}.date{display:none}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat{padding:12px;min-height:82px}.statval{font-size:22px}.rightcol{grid-template-columns:1fr}.mapwrap{height:390px}.panelhead{align-items:flex-start;flex-direction:column}.tools{width:100%}.tools select{max-width:none;flex:1}.countrygrid{grid-template-columns:1fr}.status{display:none}}
+:root{--navy:#08172b;--blue:#245f9e;--gold:#d5ad61;--bg:#f3f6fa;--ink:#17283d;--muted:#718096;--line:#e2e8f0;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 Inter,"Noto Sans Thai",Tahoma,Arial,sans-serif}button,input,select{font:inherit}
+.app{min-height:100vh;display:grid;grid-template-columns:230px 1fr}.sidebar{background:var(--navy);color:#dce7f5;padding:20px 14px;display:flex;flex-direction:column;gap:22px}.brand{padding:4px 8px 18px;border-bottom:1px solid #29405c}.brand b{display:block;color:#fff;font-size:15px;letter-spacing:.4px}.brand small{color:#9bb0c8;font-size:10px;letter-spacing:1px}.nav{display:grid;gap:6px}.nav button{border:0;border-radius:8px;background:transparent;color:#b8c7d8;text-align:left;padding:11px 12px;cursor:pointer}.nav button.active,.nav button:hover{background:#183553;color:#fff}.credit{margin-top:auto;border-top:1px solid #29405c;padding:15px 8px;color:#9bb0c8;font-size:11px}
+.sidebar-backdrop{display:none}main{min-width:0}.top{height:62px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 24px}.top strong{font-size:12px}.status{font-size:10px;color:#80652e;background:#fff7e5;border:1px solid #f0dfb8;padding:5px 9px;border-radius:20px}.menu{display:none;border:0;background:none;font-size:21px}.content{max-width:1500px;margin:auto;padding:24px}.view{display:none}.view.active{display:block}.head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:18px}.eyebrow{font-size:10px;color:var(--blue);letter-spacing:1.4px;font-weight:700}.head h1{font-size:24px;margin:4px 0}.head p{margin:0;color:var(--muted);font-size:12px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}.card,.panel{background:#fff;border:1px solid var(--line);border-radius:10px}.card{padding:15px}.card small{display:block;color:var(--muted);font-size:11px}.card b{display:block;font-size:24px;margin-top:4px}.panel{overflow:hidden;margin-bottom:15px}.panelhead{padding:13px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}.panelhead h2{font-size:13px;margin:0}.panelbody{padding:15px 16px}.map{height:480px;width:100%;background:#eaf0f5}.controls{display:flex;gap:8px;flex-wrap:wrap}.controls input,.controls select{border:1px solid var(--line);border-radius:7px;padding:8px 10px;background:#fff;min-width:150px}.countrylist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.country{padding:13px;border:1px solid var(--line);border-radius:8px;background:#fff;text-align:left;cursor:pointer}.country:hover{border-color:var(--blue)}.country b{display:block}.country small{color:var(--muted)}.detailgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{padding:12px;background:#f7f9fc;border-radius:8px}.field small{display:block;color:var(--muted);font-size:10px}.field b{font-size:13px}.dimension{display:flex;justify-content:space-between;border-bottom:1px solid #edf1f5;padding:10px 0;font-size:12px}.dimension:last-child{border:0}.muted{color:var(--muted)}.notice{background:#fff8e9;border:1px solid #f0dfb8;color:#78633b;border-radius:8px;padding:11px 13px;font-size:11px;margin-top:14px}.empty{padding:32px;text-align:center;color:var(--muted);font-size:12px}.event-form{display:grid;gap:12px}.event-field{display:grid;gap:5px;font-size:12px;font-weight:600}.event-field span b{color:#b45309}.event-field small{font-weight:400;color:var(--muted)}.event-field input,.event-field select{width:100%;border:1px solid var(--line);border-radius:7px;padding:10px 11px;background:#fff;min-width:0}.event-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.auto-date{padding:10px 0;color:var(--muted);font-weight:400}.event-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.event-actions small{color:var(--muted);font-weight:400}.primary-btn,.event-button{border:0;border-radius:7px;padding:9px 13px;background:var(--blue);color:#fff;cursor:pointer}.event-message{font-size:11px;color:#9a3412}.event-list{padding:0 16px}.event-item{padding:14px 0;border-bottom:1px solid var(--line);display:grid;gap:8px}.event-item:last-child{border-bottom:0}.event-item h3{font-size:13px;margin:0}.event-meta{display:flex;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:10px}.event-source{font-size:11px;overflow-wrap:anywhere}.event-source a{color:var(--blue)}.event-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.event-tools select{border:1px solid var(--line);border-radius:6px;padding:6px;font-size:11px;background:#fff}.event-tools button{border:1px solid var(--line);border-radius:6px;background:#fff;padding:6px 9px;font-size:11px;cursor:pointer}.event-status{font-size:10px;border-radius:20px;padding:3px 8px;background:#fff4d6;color:#765b1e}.event-status.verified{background:#e8f5ec;color:#24613a}.footer{text-align:right;color:#8a98a8;font-size:10px;margin:18px 0}
+@media(max-width:850px){.app{grid-template-columns:190px 1fr}.countrylist{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.event-row{grid-template-columns:1fr}.event-actions{align-items:stretch}.event-actions .primary-btn{width:100%}.app{display:block}.sidebar{position:fixed;z-index:1000;inset:0 auto 0 0;width:255px;transform:translateX(-105%);transition:transform .2s;box-shadow:8px 0 24px #0002}.sidebar.open{transform:translateX(0)}.sidebar-backdrop{display:block;position:fixed;inset:0;z-index:900;border:0;background:rgba(5,16,30,.48);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}.sidebar-backdrop.visible{opacity:1;visibility:visible}.menu{display:block}.top{height:56px;padding:0 12px}.content{padding:16px 12px}.head h1{font-size:21px}.cards{grid-template-columns:1fr 1fr}.card:last-child{grid-column:1/-1}.map{height:380px}.countrylist{grid-template-columns:1fr}.detailgrid{grid-template-columns:1fr}.panelhead{align-items:flex-start;flex-direction:column}.controls input,.controls select{width:100%}}
 </style>
 </head>
 <body>
-<div class="shell">
-<aside class="side" id="sidebar">
- <div class="brand"><div class="brandmark">IR</div><div><b>INTER-REL MONITOR</b><small>GLOBAL RELATIONSHIP INTELLIGENCE</small></div></div>
- <div><div class="navlabel">Workspace</div><nav class="nav">
- <button class="active" data-view="overview"><span class="ico">◫</span>Global Dashboard</button>
- <button data-view="mapview"><span class="ico">◎</span>Relationship Map</button>
- <button data-view="countries"><span class="ico">▤</span>Country Profiles</button>
- <button data-view="analysis"><span class="ico">⌁</span>Relationship Analysis</button>
- <button data-view="events"><span class="ico">◷</span>Situation Monitor</button>
- <button data-view="outlook"><span class="ico">⌖</span>Strategic Outlook</button>
- </nav></div>
- <div class="sidefoot"><strong>ออกแบบโดย น.อ.วัชรพงษ์ กลีบม่วง</strong>Inter-Rel Monitor · Initial prototype<br>Data status: Demonstration only</div>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+ <div class="brand"><b>INTER-REL MONITOR</b><small>GLOBAL RELATIONSHIP MONITOR</small></div>
+ <nav class="nav">
+  <button class="active" data-view="dashboard">Dashboard</button>
+  <button data-view="mapview">Interactive Map</button>
+  <button data-view="countries">Country Profiles</button>
+  <button data-view="situation">Situation Monitor</button>
+ </nav>
+ <div class="credit">ออกแบบโดย น.อ.วัชรพงษ์ กลีบม่วง<br>Version 1.0 · Initial MVP</div>
 </aside>
-<main class="main">
- <header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="mobilemenu" id="menuBtn" aria-label="เปิดเมนู">☰</button><div class="crumb">Workspace / <b id="crumb">Global Dashboard</b></div></div><div class="topright"><span class="status">● Prototype environment</span><div class="avatar">IR</div></div></header>
+<button class="sidebar-backdrop" id="sidebarBackdrop" type="button" aria-label="ปิดเมนู" tabindex="-1"></button>
+<main>
+ <header class="top"><div style="display:flex;align-items:center;gap:10px"><button class="menu" id="menuBtn" aria-label="เปิดเมนู" aria-controls="sidebar" aria-expanded="false">☰</button><strong id="crumb">Dashboard</strong></div><span class="status" id="dataStatus">กำลังเตรียมฐานข้อมูลประเทศ...</span></header>
  <div class="content">
- <section class="view active" id="overview">
-  <div class="pagehead"><div><div class="eyebrow">GLOBAL INTELLIGENCE PLATFORM</div><h1>Global Relationship Dashboard</h1><p>ติดตาม วิเคราะห์ และประเมินความสัมพันธ์ระหว่างประเทศในมิติภูมิรัฐศาสตร์</p></div><div class="date">GLOBAL VIEW · ASIA-PACIFIC FOCUS</div></div>
-  <div class="stats">
-   <div class="stat"><div class="statlabel">Countries monitored</div><div class="statrow"><div class="statval">12</div><div class="statnote">Demo dataset</div></div></div>
-   <div class="stat"><div class="statlabel">Bilateral relationships</div><div class="statrow"><div class="statval">18</div><div class="statnote">Illustrative only</div></div></div>
-   <div class="stat"><div class="statlabel">Events tracked</div><div class="statrow"><div class="statval">06</div><div class="statnote">Sample events</div></div></div>
-   <div class="stat"><div class="statlabel">Assessment dimensions</div><div class="statrow"><div class="statval">06</div><div class="statnote">Framework v1</div></div></div>
-  </div>
-  <div class="layout">
-   <div class="panel"><div class="panelhead"><div><h2>International Relationship Map</h2><p>Interactive 2D map · Global with Indo-Pacific focus</p></div><div class="tools"><select id="regionFilter"><option value="all">All regions</option><option value="asia">Asia-Pacific</option><option value="europe">Europe</option><option value="middle">Middle East</option></select><select id="layerFilter"><option value="relations">Relationship status</option><option value="events">Event locations</option></select></div></div>
-    <div class="mapwrap"><div id="map"></div><div class="maplegend"><b>Relationship category</b><div class="legendrow"><i class="dot" style="background:#23856d"></i>Positive / Cooperative</div><div class="legendrow"><i class="dot" style="background:#b99a58"></i>Neutral / Mixed</div><div class="legendrow"><i class="dot" style="background:#bd5b55"></i>Tension / Adversarial</div></div><div class="mapnote">Illustrative locations · Not live intelligence</div></div>
+  <section class="view active" id="dashboard">
+   <div class="head"><div><div class="eyebrow">GLOBAL OVERVIEW</div><h1>Inter-Rel Monitor</h1><p>ติดตามภาพรวมความสัมพันธ์ระหว่างประเทศ โดยเน้นเอเชียแปซิฟิกและอินโดแปซิฟิก</p></div></div>
+   <div class="cards">
+    <div class="card"><small>ประเทศ/เขตเศรษฐกิจในฐานข้อมูล</small><b id="countryCount">—</b></div>
+    <div class="card"><small>การประเมินความสัมพันธ์ที่ยืนยันแล้ว</small><b>0</b></div>
+    <div class="card"><small>เหตุการณ์ที่ตรวจสอบแล้ว</small><b>0</b></div>
    </div>
-   <div class="rightcol">
-    <div class="panel"><div class="panelhead"><div><h2>Selected Relationship Snapshot</h2><p>Illustrative bilateral assessment</p></div></div><div class="relbody" id="snapshot"><div class="countryrow"><div class="flag">TH</div><div class="countryname"><b>Thailand — United States</b><small>Friendly · Example score</small></div><div class="score positive">+42</div></div><div class="countryrow"><div class="flag">TH</div><div class="countryname"><b>Thailand — China</b><small>Friendly · Example score</small></div><div class="score positive">+38</div></div><div class="countryrow"><div class="flag">JP</div><div class="countryname"><b>Japan — China</b><small>Tension · Example score</small></div><div class="score negative">−32</div></div><div class="countryrow"><div class="flag">IN</div><div class="countryname"><b>India — United States</b><small>Close Partner · Example score</small></div><div class="score positive">+58</div></div></div></div>
-    <div class="panel"><div class="panelhead"><div><h2>Situation Monitor</h2><p>Sample entries · Not verified live events</p></div></div><div class="event"><div class="eventtime">DEMO 01</div><div class="eventbody"><b>Regional diplomatic engagement</b><small>Asia-Pacific · Diplomatic</small><span class="tag">DEMO DATA</span></div></div><div class="event"><div class="eventtime">DEMO 02</div><div class="eventbody"><b>Maritime security dialogue</b><small>Indo-Pacific · Security</small><span class="tag">DEMO DATA</span></div></div><div class="event"><div class="eventtime">DEMO 03</div><div class="eventbody"><b>Regional trade consultation</b><small>East Asia · Economic</small><span class="tag">DEMO DATA</span></div></div></div>
+   <div class="panel"><div class="panelhead"><h2>แผนที่ภาพรวม</h2><button class="controls" onclick="showView('mapview')">เปิดแผนที่</button></div><div id="mapDash" class="map"></div></div>
+   <div class="notice" id="countryDataNote">ฐานข้อมูลประเทศดึงจาก World Bank API และบันทึกสำเนาไว้ใน Browser นี้ ข้อมูลความสัมพันธ์ยังไม่มีการประเมิน</div>
+  </section>
+  <section class="view" id="mapview">
+   <div class="head"><div><div class="eyebrow">INTERACTIVE MAP</div><h1>แผนที่ความสัมพันธ์ระหว่างประเทศ</h1><p>เลือกประเทศบนแผนที่เพื่อเปิดข้อมูลพื้นฐาน</p></div></div>
+   <div class="panel"><div class="panelhead"><h2>World Map</h2><div class="controls"><select id="regionFilter"><option value="all">ทุกภูมิภาค</option></select><button class="event-button" id="refreshCountryData" type="button">อัปเดตฐานข้อมูล</button></div></div><div id="mapFull" class="map"></div></div>
+  </section>
+  <section class="view" id="countries">
+   <div class="head"><div><div class="eyebrow">COUNTRY PROFILES</div><h1>ข้อมูลประเทศ</h1><p>เลือกประเทศเพื่อดูข้อมูลพื้นฐานและสถานะการประเมิน</p></div></div>
+   <div class="panel"><div class="panelbody"><div class="controls"><input id="countrySearch" placeholder="ค้นหาชื่อประเทศ..."><select id="countryRegion"><option value="all">ทุกภูมิภาค</option></select></div><small class="muted" id="countryDataUpdated" style="display:block;margin-top:10px">แหล่งข้อมูล: World Bank API</small></div></div>
+   <div class="countrylist" id="countryList"></div>
+   <div class="panel" id="countryDetail" style="display:none"><div class="panelhead"><h2 id="detailName">Country Profile</h2><button id="closeDetail">ปิด</button></div><div class="panelbody"><div class="detailgrid" id="detailFields"></div><h3 style="font-size:13px;margin:18px 0 4px">ข้อมูลเศรษฐกิจพื้นฐาน</h3><div class="muted" style="font-size:11px;margin-bottom:8px">ใช้ค่าล่าสุดที่ World Bank เผยแพร่ โดยแสดงปีข้อมูลแยกในแต่ละตัวชี้วัด</div><div class="detailgrid" id="economicFields"></div><h3 style="font-size:13px;margin:18px 0 4px">ความมั่นคง การค้า และการลงทุน</h3><div class="muted" style="font-size:11px;margin-bottom:8px">ข้อมูลล่าสุดที่ World Bank เผยแพร่ แต่ละรายการแสดงปีข้อมูลของตนเอง</div><div class="detailgrid" id="strategicEconomicFields"></div><h3 style="font-size:13px;margin:18px 0 4px">Relationship Assessment</h3><div class="muted" style="font-size:11px">ยังไม่มีการประเมินที่ผ่านการตรวจสอบ</div><div id="dimensionList"></div></div></div>
+  </section>
+  <section class="view" id="situation">
+   <div class="head"><div><div class="eyebrow">SITUATION MONITOR</div><h1>ติดตามสถานการณ์</h1><p>รวบรวมเหตุการณ์สำคัญพร้อมแหล่งที่มาและวันเวลาที่เผยแพร่</p></div></div>
+   <div class="panel">
+    <div class="panelhead"><h2>เพิ่มเหตุการณ์</h2><span class="muted" style="font-size:10px">กรอกเพียง 2 ช่องจำเป็น</span></div>
+    <div class="panelbody">
+     <form id="eventForm" class="event-form">
+      <label class="event-field"><span>เหตุการณ์ <b>*</b></span><input id="eventTitle" maxlength="160" required placeholder="พิมพ์สรุปเหตุการณ์สั้น ๆ"></label>
+      <label class="event-field"><span>URL แหล่งข่าว <b>*</b></span><input id="eventUrl" type="url" required placeholder="https://..."></label>
+      <div class="event-row">
+       <label class="event-field"><span>ประเทศ/พื้นที่ <small>(ไม่บังคับ)</small></span><select id="eventCountry"><option value="">ไม่ระบุ</option></select></label>
+       <div class="event-field"><span>วันที่บันทึก</span><div class="auto-date" id="eventDateLabel">วันนี้</div></div>
+      </div>
+      <div class="event-actions"><small>ระบบกำหนดหมวดหมู่เป็น “ทั่วไป” และสถานะเป็น “รอตรวจสอบ” ให้อัตโนมัติ</small><button type="submit" class="primary-btn">บันทึกเหตุการณ์</button></div>
+      <div id="eventMessage" class="event-message" role="status" aria-live="polite"></div>
+     </form>
+    </div>
    </div>
-  </div>
-  <div class="notice"><b>ข้อจำกัดข้อมูล:</b> คะแนน ประเทศ เหตุการณ์ และตำแหน่งบนแผนที่ในรุ่นนี้เป็นข้อมูลตัวอย่างสำหรับทดสอบส่วนติดต่อผู้ใช้เท่านั้น ยังไม่ได้เชื่อมต่อฐานข้อมูลหรือแหล่งข่าวจริง ห้ามนำไปใช้เป็นข้อสรุปเชิงข่าวกรอง</div>
- </section>
- <section class="view" id="mapview"><div class="pagehead"><div><div class="eyebrow">GEOSPATIAL INTELLIGENCE</div><h1>Relationship Map</h1><p>สำรวจตำแหน่งประเทศและเลือกประเทศเพื่อดูข้อมูลความสัมพันธ์ตัวอย่าง</p></div></div><div class="panel"><div class="panelhead"><h2>Global interactive map</h2><div class="tools"><select id="mapRegion2"><option value="all">All regions</option><option value="asia">Asia-Pacific</option><option value="europe">Europe</option><option value="middle">Middle East</option></select></div></div><div class="mapwrap" style="height:620px"><div id="map2"></div></div></div></section>
- <section class="view" id="countries"><div class="pagehead"><div><div class="eyebrow">COUNTRY INTELLIGENCE</div><h1>Country Profiles</h1><p>โครงสร้างข้อมูลประเทศสำหรับต่อยอดเป็น Country Intelligence Profile</p></div></div><div class="countrygrid" id="countryGrid"></div></section>
- <section class="view" id="analysis"><div class="pagehead"><div><div class="eyebrow">BILATERAL ASSESSMENT</div><h1>Relationship Analysis</h1><p>กรอบประเมิน 6 มิติ คะแนน -100 ถึง +100 · ตัวอย่างเพื่อทดสอบเท่านั้น</p></div></div><div class="panel"><div class="panelhead"><h2>Assessment dimensions</h2><span class="tag">METHODOLOGY PENDING</span></div><div class="relbody" id="dimensions"></div></div><div class="notice">การประเมินจริงต้องกำหนดตัวชี้วัด น้ำหนัก ช่วงเวลา แหล่งหลักฐาน ระดับความเชื่อมั่น และกระบวนการทบทวนโดยมนุษย์ก่อนคำนวณคะแนน</div></section>
- <section class="view" id="events"><div class="pagehead"><div><div class="eyebrow">GLOBAL SITUATION AWARENESS</div><h1>Situation Monitor</h1><p>พื้นที่เตรียมเชื่อมต่อข้อมูลเหตุการณ์และแหล่งข่าวที่ผ่านการตรวจสอบ</p></div></div><div class="panel"><div class="panelhead"><h2>Event register</h2><span class="tag">SAMPLE DATA</span></div><div class="event"><div class="eventtime">SAMPLE</div><div class="eventbody"><b>Diplomatic engagement</b><small>ประเภท: Diplomatic · ภูมิภาค: Asia-Pacific · แหล่งข้อมูล: ยังไม่เชื่อมต่อ</small></div></div><div class="event"><div class="eventtime">SAMPLE</div><div class="eventbody"><b>Maritime security development</b><small>ประเภท: Security · ภูมิภาค: Indo-Pacific · แหล่งข้อมูล: ยังไม่เชื่อมต่อ</small></div></div><div class="event"><div class="eventtime">SAMPLE</div><div class="eventbody"><b>Economic policy consultation</b><small>ประเภท: Economic · ภูมิภาค: East Asia · แหล่งข้อมูล: ยังไม่เชื่อมต่อ</small></div></div></div></section>
- <section class="view" id="outlook"><div class="pagehead"><div><div class="eyebrow">FUTURE-ORIENTED ASSESSMENT</div><h1>Strategic Outlook</h1><p>กรอบวิเคราะห์ DIME และ Indicators Matrix</p></div></div><div class="countrygrid"><div class="countrycard"><h3>Diplomatic</h3><p>ท่าทีทางการทูต การเยือน ข้อตกลง และการลงมติในองค์การระหว่างประเทศ</p></div><div class="countrycard"><h3>Information</h3><p>การสื่อสารเชิงยุทธศาสตร์ สื่อ ข่าวสาร และปฏิบัติการข้อมูลข่าวสาร</p></div><div class="countrycard"><h3>Military</h3><p>ความร่วมมือทางทหาร การฝึก การจัดหา และกิจกรรมทางทหาร</p></div><div class="countrycard"><h3>Economic</h3><p>การค้า การลงทุน ห่วงโซ่อุปทาน พลังงาน และมาตรการทางเศรษฐกิจ</p></div><div class="countrycard"><h3>Indicators Matrix</h3><p>ตัวชี้วัดเตือนภัย เกณฑ์ระดับสถานการณ์ และหลักฐานสนับสนุน</p></div><div class="countrycard"><h3>Assessment Workflow</h3><p>สมมติฐาน ทางเลือก ฉากทัศน์ ความเชื่อมั่น และการทบทวนโดยผู้วิเคราะห์</p></div></div><div class="notice">โมดูลนี้เป็นโครงสร้างเริ่มต้น ยังไม่มีการสร้างข้อประเมินอัตโนมัติหรือเชื่อมต่อโมเดล AI</div></section>
- <div class="footer">INTER-REL MONITOR · ออกแบบโดย น.อ.วัชรพงษ์ กลีบม่วง</div>
+   <div class="panel"><div class="panelhead"><h2>รายการเหตุการณ์</h2><span id="eventCount" class="muted" style="font-size:10px">0 รายการ</span></div><div id="eventList" class="event-list"><div class="empty">ยังไม่มีรายการที่บันทึก</div></div></div>
+   <div class="notice">รายการจัดเก็บไว้ใน Browser เครื่องนี้เท่านั้น ไม่ซิงก์ข้ามเครื่อง และอาจสูญหายหากล้างข้อมูลเว็บไซต์ สถานะเริ่มต้นเป็น “รอตรวจสอบ” จนกว่าผู้ใช้จะเปลี่ยนเป็น “ตรวจสอบแล้ว”</div>
+  </section>
+  <div class="footer">INTER-REL MONITOR · ออกแบบโดย น.อ.วัชรพงษ์ กลีบม่วง</div>
  </div>
 </main>
 </div>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script>
-const countries=[
-{name:"Thailand",code:"TH",flag:"TH",lat:15.87,lng:100.99,region:"asia",capital:"Bangkok",score:42,group:"Friendly",dims:[48,36,44,51,59,28]},
-{name:"China",code:"CN",flag:"CN",lat:35.86,lng:104.19,region:"asia",capital:"Beijing",score:38,group:"Friendly",dims:[22,18,32,61,67,25]},
-{name:"United States",code:"US",flag:"US",lat:37.09,lng:-95.71,region:"asia",capital:"Washington, D.C.",score:58,group:"Close Partner",dims:[64,52,72,56,48,50]},
-{name:"Japan",code:"JP",flag:"JP",lat:36.2,lng:138.25,region:"asia",capital:"Tokyo",score:61,group:"Close Partner",dims:[71,62,68,65,58,61]},
-{name:"India",code:"IN",flag:"IN",lat:20.59,lng:78.96,region:"asia",capital:"New Delhi",score:46,group:"Friendly",dims:[53,41,49,46,43,38]},
-{name:"Australia",code:"AU",flag:"AU",lat:-25.27,lng:133.77,region:"asia",capital:"Canberra",score:55,group:"Close Partner",dims:[68,54,74,52,49,47]},
-{name:"South Korea",code:"KR",flag:"KR",lat:35.9,lng:127.8,region:"asia",capital:"Seoul",score:44,group:"Friendly",dims:[59,46,57,54,51,39]},
-{name:"Russia",code:"RU",flag:"RU",lat:61.52,lng:105.3,region:"europe",capital:"Moscow",score:-18,group:"Neutral / Mixed",dims:[-22,-15,-10,4,8,-18]},
-{name:"United Kingdom",code:"GB",flag:"GB",lat:55.37,lng:-3.43,region:"europe",capital:"London",score:63,group:"Close Partner",dims:[72,62,67,55,60,58]},
-{name:"Germany",code:"DE",flag:"DE",lat:51.16,lng:10.45,region:"europe",capital:"Berlin",score:52,group:"Close Partner",dims:[64,55,49,57,62,44]},
-{name:"Saudi Arabia",code:"SA",flag:"SA",lat:23.88,lng:45.07,region:"middle",capital:"Riyadh",score:26,group:"Friendly",dims:[38,21,35,29,43,18]},
-{name:"Iran",code:"IR",flag:"IR",lat:32.42,lng:53.68,region:"middle",capital:"Tehran",score:-24,group:"Tension",dims:[-34,-27,-22,-14,-18,-31]}
+let countries = [];
+const fallbackCountries = [
+ {name:"Thailand",th:"Thailand",capital:"Bangkok",region:"East Asia & Pacific",lat:15.87,lng:100.99,iso3:"THA",iso2:"TH"},
+ {name:"China",th:"China",capital:"Beijing",region:"East Asia & Pacific",lat:35.86,lng:104.19,iso3:"CHN",iso2:"CN"},
+ {name:"United States",th:"United States",capital:"Washington, D.C.",region:"North America",lat:37.09,lng:-95.71,iso3:"USA",iso2:"US"},
+ {name:"Japan",th:"Japan",capital:"Tokyo",region:"East Asia & Pacific",lat:36.2,lng:138.25,iso3:"JPN",iso2:"JP"},
+ {name:"India",th:"India",capital:"New Delhi",region:"South Asia",lat:20.59,lng:78.96,iso3:"IND",iso2:"IN"},
+ {name:"Australia",th:"Australia",capital:"Canberra",region:"East Asia & Pacific",lat:-25.27,lng:133.77,iso3:"AUS",iso2:"AU"},
+ {name:"Russian Federation",th:"Russian Federation",capital:"Moscow",region:"Europe & Central Asia",lat:61.52,lng:105.3,iso3:"RUS",iso2:"RU"},
+ {name:"Saudi Arabia",th:"Saudi Arabia",capital:"Riyadh",region:"Middle East, North Africa, Afghanistan & Pakistan",lat:23.88,lng:45.07,iso3:"SAU",iso2:"SA"}
 ];
-const rels=[["Thailand","United States",42],["Thailand","China",38],["Japan","China",-32],["India","United States",58],["Australia","China",12],["United Kingdom","Russia",-48]];
-const dimNames=["Military","Diplomatic","Government","Societal","Trade","Economic Policy"];
-const colors=s=>s>=21?"#23856d":s<=-21?"#bd5b55":"#b99a58";
-let map,map2,markers=[],markers2=[];
-function makeMap(el,zoom){const m=L.map(el,{zoomControl:true,scrollWheelZoom:true}).setView([20,115],zoom);L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(m);return m}
-function drawMarkers(m,arr,region){arr.forEach(x=>m.removeLayer(x));arr.length=0;const f=document.getElementById("regionFilter")?.value||"all";const selected=region||f;countries.filter(c=>selected==="all"||c.region===selected).forEach(c=>{const mk=L.circleMarker([c.lat,c.lng],{radius:7,color:"#fff",weight:2,fillColor:colors(c.score),fillOpacity:.95}).addTo(m).bindPopup('<b>'+c.name+'</b><br>'+c.group+' · Demo score '+(c.score>0?"+":"")+c.score+'<br><small>Illustrative data only</small>');arr.push(mk)})}
-function initMaps(){if(!map){map=makeMap("map",2);drawMarkers(map,markers)}if(!map2){map2=makeMap("map2",2);drawMarkers(map2,markers2)}}
-function renderCountries(){document.getElementById("countryGrid").innerHTML=countries.map(c=>'<div class="countrycard"><h3>'+c.name+'</h3><p>'+c.capital+' · '+c.region.toUpperCase()+'</p><div class="dimension"><span>Relationship example</span><b style="color:'+colors(c.score)+'">'+(c.score>0?"+":"")+c.score+'</b></div><div class="bar"><span style="width:'+Math.abs(c.score)/100*100+'%;background:'+colors(c.score)+'"></span></div></div>').join("")}
-function renderDims(){document.getElementById("dimensions").innerHTML='<div class="tools" style="margin-bottom:14px"><select id="countryA">'+countries.map(c=>'<option>'+c.name+'</option>').join("")+'</select><select id="countryB">'+countries.map(c=>'<option>'+c.name+'</option>').join("")+'</select></div>'+dimNames.map((n,i)=>'<div class="dimension"><span>'+n+'</span><b>'+([48,36,44,51,59,28][i]>0?"+":"")+[48,36,44,51,59,28][i]+'</b></div><div class="bar"><span style="width:'+([48,36,44,51,59,28][i]+100)/2+'%;background:#2b6ba7"></span></div>').join("")}
-document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".nav button").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.querySelectorAll(".view").forEach(x=>x.classList.remove("active"));document.getElementById(b.dataset.view).classList.add("active");document.getElementById("crumb").textContent=b.textContent.trim();document.getElementById("sidebar").classList.remove("open");if(b.dataset.view==="mapview")setTimeout(()=>map2.invalidateSize(),100)}));
-document.getElementById("menuBtn").addEventListener("click",()=>document.getElementById("sidebar").classList.toggle("open"));
-document.getElementById("regionFilter").addEventListener("change",e=>drawMarkers(map,markers,e.target.value));
-document.getElementById("mapRegion2").addEventListener("change",e=>drawMarkers(map2,markers2,e.target.value));
-renderCountries();renderDims();initMaps();
+const dimensions=["Military","Diplomatic","Government","Societal","Trade","Economic Policy"];
+let maps={};
+function closeSidebar(){document.getElementById("sidebar").classList.remove("open");document.getElementById("sidebarBackdrop").classList.remove("visible");document.getElementById("menuBtn").setAttribute("aria-expanded","false")}
+function toggleSidebar(){const opening=!document.getElementById("sidebar").classList.contains("open");document.getElementById("sidebar").classList.toggle("open",opening);document.getElementById("sidebarBackdrop").classList.toggle("visible",opening);document.getElementById("menuBtn").setAttribute("aria-expanded",String(opening))}
+function showView(id){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===id));document.getElementById("crumb").textContent=({dashboard:"Dashboard",mapview:"Interactive Map",countries:"Country Profiles",situation:"Situation Monitor"})[id];closeSidebar();if(id==="mapview"&&maps.full)setTimeout(()=>maps.full.invalidateSize(),180);if(id==="dashboard"&&maps.dash)setTimeout(()=>maps.dash.invalidateSize(),180)}
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
+document.getElementById("menuBtn").addEventListener("click",toggleSidebar);document.getElementById("sidebarBackdrop").addEventListener("click",closeSidebar);document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSidebar()});
+function initMap(id) {
+ const m=L.map(id).setView([22,105],2);
+ const primaryTiles=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,attribution:"Tiles &copy; Esri, HERE, Garmin, USGS and contributors"}).addTo(m);
+ primaryTiles.once("tileerror",()=>{
+  const notice=L.control({position:"bottomleft"});
+  notice.onAdd=()=>{const el=L.DomUtil.create("div");el.style.cssText="background:white;padding:6px 10px;border-radius:4px;color:#17283d";el.textContent="โหลดแผนที่พื้นหลังไม่สำเร็จ";return el;};
+  notice.addTo(m);
+ });
+ return m;
+}
+function renderMapMarkers() {
+ ["dash","full"].forEach(key=>{
+  const map=maps[key]; if(!map)return;
+  if(maps[key+"Markers"])maps[key+"Markers"].forEach(marker=>map.removeLayer(marker));
+  maps[key+"Markers"]=[];
+  countries.forEach(c=>{
+   if(!Number.isFinite(c.lat)||!Number.isFinite(c.lng))return;
+   const marker=L.circleMarker([c.lat,c.lng],{radius:5,color:"#fff",weight:1,fillColor:"#245f9e",fillOpacity:.88});
+   const popup=document.createElement("div"),strong=document.createElement("b"),cap=document.createElement("span"),a=document.createElement("a");
+   strong.textContent=(c.th||c.name)+" ("+c.name+")"; cap.textContent=c.capital||"ไม่ระบุเมืองหลวง";
+   a.href="#"; a.textContent="ดูข้อมูลประเทศ"; a.addEventListener("click",e=>{e.preventDefault();openCountry(c.iso3)});
+   popup.append(strong,document.createElement("br"),cap,document.createElement("br"),a); marker.bindPopup(popup);
+   maps[key+"Markers"].push(marker);
+   if(key==="dash"||document.getElementById("regionFilter").value==="all"||c.region===document.getElementById("regionFilter").value)marker.addTo(map);
+  });
+ });
+}
+function renderCountries() {
+ const q=document.getElementById("countrySearch").value.trim().toLowerCase(),r=document.getElementById("countryRegion").value;
+ const filtered=countries.filter(c=>(r==="all"||c.region===r)&&(!q||c.name.toLowerCase().includes(q)||(c.th||"").toLowerCase().includes(q)||c.iso3.toLowerCase()===q||c.iso2.toLowerCase()===q));
+ const list=document.getElementById("countryList"); list.replaceChildren();
+ if(!filtered.length){const empty=document.createElement("div");empty.className="empty";empty.textContent="ไม่พบประเทศที่ค้นหา";list.appendChild(empty);return}
+ filtered.forEach(c=>{
+  const button=document.createElement("button");button.className="country";button.type="button";button.addEventListener("click",()=>openCountry(c.iso3));
+  const title=document.createElement("b"),sub=document.createElement("small");
+  title.textContent=(c.th||c.name)+" · "+c.name;sub.textContent=(c.region||"ไม่ระบุภูมิภาค")+" · เมืองหลวง "+(c.capital||"ไม่ระบุ");
+  button.append(title,sub);list.appendChild(button);
+ });
+}
+function openCountry(code) {
+ const c=countries.find(x=>x.iso3===code||x.name===code);if(!c)return;
+ showView("countries");document.getElementById("detailName").textContent=(c.th||c.name)+" · "+c.name;
+ const fields=[["รหัสประเทศ (World Bank)",c.iso2+" / "+c.iso3],["เมืองหลวง",c.capital||"ไม่มีข้อมูล"],["ภูมิภาค",c.region||"ไม่มีข้อมูล"],["กลุ่มรายได้",c.incomeLevel||"ไม่มีข้อมูล"],["พิกัดเมืองหลวง",Number.isFinite(c.lat)&&Number.isFinite(c.lng)?c.lat.toFixed(4)+", "+c.lng.toFixed(4):"ไม่มีข้อมูล"],["ประเภทเงินกู้ World Bank",c.lendingType||"ไม่มีข้อมูล"],["แหล่งข้อมูล","World Bank Open Data"],["ปรับปรุงฐานข้อมูล",c.snapshotDate||"ไม่ระบุ"]];
+ const grid=document.getElementById("detailFields");grid.replaceChildren();
+ fields.forEach(([label,value])=>{const box=document.createElement("div");box.className="field";const small=document.createElement("small"),bold=document.createElement("b");small.textContent=label;bold.textContent=value;box.append(small,bold);grid.appendChild(box)});
+ const economic=c.economicIndicators||{};
+ const econRows=[
+  ["ประชากร",economic.population,"คน"],
+  ["GDP",economic.gdp,"US$"],
+  ["GDP ต่อหัว",economic.gdpPerCapita,"US$ / คน"]
+ ];
+ const econGrid=document.getElementById("economicFields");econGrid.replaceChildren();
+ econRows.forEach(([label,item,unit])=>{
+  const box=document.createElement("div");box.className="field";
+  const small=document.createElement("small"),bold=document.createElement("b"),note=document.createElement("small");
+  small.textContent=label;
+  if(item&&item.value!==null&&item.value!==undefined){
+   const value=Number(item.value);
+   bold.textContent=(Number.isFinite(value)?(label==="ประชากร"?Math.round(value).toLocaleString("en-US"):value.toLocaleString("en-US",{maximumFractionDigits:2})):"ไม่มีข้อมูล")+" "+unit;
+   note.textContent="ปีข้อมูล "+(item.year||"ไม่ระบุ")+" · World Bank";
+  } else {bold.textContent="ไม่มีข้อมูล";note.textContent="World Bank ยังไม่มีค่าที่เผยแพร่";}
+  box.append(small,bold,note);econGrid.appendChild(box);
+ });
+ const strategicRows=[
+  ["รายจ่ายทางทหาร (% GDP)",economic.militaryExpenditure,"% GDP","World Bank · SIPRI"],
+  ["การส่งออกสินค้าและบริการ",economic.exports,"% GDP","World Bank"],
+  ["การนำเข้าสินค้าและบริการ",economic.imports,"% GDP","World Bank"],
+  ["การค้าโดยรวม",economic.trade,"% GDP","World Bank"],
+  ["เงินลงทุนโดยตรงจากต่างประเทศสุทธิ (FDI)",economic.fdiNetInflows,"US$","World Bank · IMF"]
+ ];
+ const strategicGrid=document.getElementById("strategicEconomicFields");strategicGrid.replaceChildren();
+ strategicRows.forEach(([label,item,unit,source])=>{
+  const box=document.createElement("div");box.className="field";
+  const small=document.createElement("small"),bold=document.createElement("b"),note=document.createElement("small");
+  small.textContent=label;
+  if(item&&item.value!==null&&item.value!==undefined){
+   const value=Number(item.value);
+   bold.textContent=(Number.isFinite(value)?value.toLocaleString("en-US",{maximumFractionDigits:2}):"ไม่มีข้อมูล")+" "+unit;
+   note.textContent="ปีข้อมูล "+(item.year||"ไม่ระบุ")+" · "+source;
+  } else {bold.textContent="ไม่มีข้อมูล";note.textContent=source+" ยังไม่มีค่าที่เผยแพร่";}
+  box.append(small,bold,note);strategicGrid.appendChild(box);
+ });
+ const dimensionList=document.getElementById("dimensionList");dimensionList.replaceChildren();
+ dimensions.forEach(d=>{const row=document.createElement("div");row.className="dimension";const label=document.createElement("span"),value=document.createElement("b");label.textContent=d;value.className="muted";value.textContent="ยังไม่มีข้อมูลประเมิน";row.append(label,value);dimensionList.appendChild(row)});
+ document.getElementById("countryDetail").style.display="block";document.getElementById("countryDetail").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function populateRegionFilters() {
+ const regions=[...new Set(countries.map(c=>c.region).filter(Boolean))].sort();
+ ["regionFilter","countryRegion"].forEach(id=>{
+  const select=document.getElementById(id),current=select.value;select.replaceChildren();
+  const all=document.createElement("option");all.value="all";all.textContent="ทุกภูมิภาค";select.appendChild(all);
+  regions.forEach(region=>{const option=document.createElement("option");option.value=region;option.textContent=region;select.appendChild(option)});
+  select.value=regions.includes(current)?current:"all";
+ });
+}
+function loadCountryDatabase(){try{return JSON.parse(localStorage.getItem("irm_country_database_v1")||"null")}catch(e){return null}}
+function applyCountryDatabase() {
+ populateRegionFilters();renderCountries();renderMapMarkers();
+ document.getElementById("countryCount").textContent=countries.length.toLocaleString("en-US");
+ const cached=loadCountryDatabase(),date=cached&&cached.updatedAt;
+ document.getElementById("countryDataUpdated").textContent="แหล่งข้อมูล: World Bank Open Data · "+(date?"บันทึกสำเนา "+new Date(date).toLocaleString("th-TH"):"กำลังใช้ข้อมูลชุดสำรอง");
+ document.getElementById("dataStatus").textContent=date?"World Bank · "+new Date(date).toLocaleDateString("th-TH"):"ข้อมูลสำรอง";
+ document.getElementById("countryDataNote").textContent="ฐานข้อมูลมี "+countries.length.toLocaleString("en-US")+" ประเทศ/เขตเศรษฐกิจ จาก World Bank Open Data · จัดเก็บสำเนาใน Browser นี้ · คะแนนความสัมพันธ์ยังไม่มีการประเมิน";
+ const eventSelect=document.getElementById("eventCountry"),selected=eventSelect.value;eventSelect.replaceChildren();
+ const blank=document.createElement("option");blank.value="";blank.textContent="ไม่ระบุ";eventSelect.appendChild(blank);
+ countries.slice().sort((x,y)=>x.name.localeCompare(y.name)).forEach(c=>{const option=document.createElement("option");option.value=c.iso3;option.textContent=(c.th||c.name)+" · "+c.name;eventSelect.appendChild(option)});
+ eventSelect.value=selected;
+}
+async function fetchLatestEconomicIndicators() {
+ const definitions={population:"SP.POP.TOTL",gdp:"NY.GDP.MKTP.CD",gdpPerCapita:"NY.GDP.PCAP.CD",militaryExpenditure:"MS.MIL.XPND.GD.ZS",exports:"NE.EXP.GNFS.ZS",imports:"NE.IMP.GNFS.ZS",trade:"NE.TRD.GNFS.ZS",fdiNetInflows:"BN.KLT.DINV.CD"};
+ const pairs=await Promise.all(Object.entries(definitions).map(async ([key,code])=>{
+  const url="https://api.worldbank.org/v2/country/all/indicator/"+code+"?format=json&mrnev=1&per_page=1000";
+  try {
+   const response=await fetch(url,{headers:{Accept:"application/json"}});
+   if(!response.ok)throw new Error("World Bank indicator HTTP "+response.status);
+   const payload=await response.json();
+   if(!Array.isArray(payload)||!Array.isArray(payload[1]))throw new Error("รูปแบบตัวชี้วัดไม่ถูกต้อง: "+code);
+   const values={};
+   payload[1].forEach(row=>{const id=row.countryiso3code||(row.country&&row.country.id);if(id&&row.value!==null)values[id]={value:row.value,year:row.date,indicatorCode:code}});
+   return [key,values];
+  } catch(error) {console.warn("World Bank indicator unavailable:",code,error);return [key,{}]}
+ }));
+ const output={};
+ pairs.forEach(([key,values])=>Object.entries(values).forEach(([code,item])=>{if(!output[code])output[code]={};output[code][key]=item}));
+ return output;
+}
+async function refreshCountryDatabase() {
+ const status=document.getElementById("dataStatus"),button=document.getElementById("refreshCountryData");status.textContent="กำลังปรับปรุงฐานข้อมูลประเทศ...";button.disabled=true;
+ try {
+  let normalized=null,snapshotDate=null;
+  try {
+   const staticResponse=await fetch("data/countries.json",{cache:"no-store"});
+   if(staticResponse.ok){
+    const database=await staticResponse.json();
+    if(Array.isArray(database.records)&&database.records.length){
+     snapshotDate=database.fetchedAt||new Date().toISOString();
+     normalized=database.records.map(x=>({iso3:x.worldBankCode3,iso2:x.worldBankCode2,name:x.name,th:x.nameLocal||x.name,capital:x.capital||"",region:x.region||"",regionCode:x.regionCode||"",incomeLevel:x.incomeLevel||"",incomeCode:x.incomeCode||"",lendingType:x.lendingType||"",lat:Number.isFinite(x.latitude)?x.latitude:null,lng:Number.isFinite(x.longitude)?x.longitude:null,economicIndicators:x.economicIndicators||{},snapshotDate,source:"World Bank Open Data",sourceUrl:x.sourceUrl||database.sourceUrl}));
+     if(Number(database.schemaVersion||0)<3){const fresh=await fetchLatestEconomicIndicators();normalized.forEach(c=>c.economicIndicators={...(c.economicIndicators||{}),...(fresh[c.iso3]||{})});}
+    }
+   }
+  } catch(e) {}
+  if(!normalized){
+   const response=await fetch("https://api.worldbank.org/v2/country?format=json&per_page=400",{headers:{Accept:"application/json"}});
+   if(!response.ok)throw new Error("World Bank API HTTP "+response.status);
+   const payload=await response.json();if(!Array.isArray(payload)||!Array.isArray(payload[1]))throw new Error("รูปแบบข้อมูลจาก World Bank ไม่ถูกต้อง");
+   const source=payload[1].filter(x=>x&&x.region&&x.region.value&&x.region.value.trim()!=="Aggregates"&&/^[A-Z]{3}$/.test(x.id||"")&&x.iso2Code);
+   if(!source.length)throw new Error("ไม่พบข้อมูลประเทศที่ใช้งานได้");
+   let thaiNames={};
+   try {const tr=await fetch("https://api.worldbank.org/v2/th/country?format=json&per_page=400",{headers:{Accept:"application/json"}});if(tr.ok){const tp=await tr.json();if(Array.isArray(tp)&&Array.isArray(tp[1]))thaiNames=Object.fromEntries(tp[1].filter(x=>x&&x.id&&x.name).map(x=>[x.id,x.name]))}} catch(e) {}
+   const fresh=await fetchLatestEconomicIndicators();
+   snapshotDate=new Date().toISOString();
+   normalized=source.map(x=>({iso3:x.id,iso2:x.iso2Code,name:x.name,th:thaiNames[x.id]||x.name,capital:x.capitalCity||"",region:x.region.value.trim(),regionCode:x.region.id||"",incomeLevel:x.incomeLevel?.value||"",incomeCode:x.incomeLevel?.id||"",lendingType:x.lendingType?.value||"",lat:x.latitude!==""?Number(x.latitude):null,lng:x.longitude!==""?Number(x.longitude):null,economicIndicators:fresh[x.id]||{},snapshotDate,source:"World Bank Open Data",sourceUrl:"https://api.worldbank.org/v2/country/"+x.iso2Code+"?format=json"}));
+  }
+  if(!normalized||!normalized.length)throw new Error("ไม่พบข้อมูลประเทศ");
+  localStorage.setItem("irm_country_database_v1",JSON.stringify({updatedAt:snapshotDate,source:"World Bank Open Data",count:normalized.length,countries:normalized}));
+  countries=normalized;applyCountryDatabase();
+ } catch(error) {
+  const cached=loadCountryDatabase();
+  if(cached&&cached.countries&&cached.countries.length){countries=cached.countries;applyCountryDatabase();status.textContent="ใช้ฐานข้อมูลที่บันทึกไว้";document.getElementById("countryDataUpdated").textContent="ข้อมูลจาก World Bank · สำเนาล่าสุด "+new Date(cached.updatedAt).toLocaleString("th-TH")}
+  else {countries=fallbackCountries;applyCountryDatabase();status.textContent="ใช้ข้อมูลสำรอง · เชื่อมต่อ World Bank ไม่สำเร็จ";document.getElementById("countryDataNote").textContent="ยังดึงข้อมูลต้นทางไม่ได้ กำลังใช้ข้อมูลสำรองขนาดเล็กเพื่อให้ทดสอบหน้าจอได้";console.error(error)}
+ } finally {button.disabled=false}
+}
+function localToday(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function loadEvents(){try{return JSON.parse(localStorage.getItem("irm_v1_events")||"[]")}catch(e){return []}}
+function saveEvents(items){try{localStorage.setItem("irm_v1_events",JSON.stringify(items));return true}catch(e){return false}}
+function setEventMessage(message){document.getElementById("eventMessage").textContent=message}
+function renderEvents(){
+ const list=document.getElementById("eventList"),items=loadEvents();list.replaceChildren();document.getElementById("eventCount").textContent=items.length+" รายการ";
+ if(!items.length){const empty=document.createElement("div");empty.className="empty";empty.textContent="ยังไม่มีรายการที่บันทึก";list.appendChild(empty);return}
+ items.slice().reverse().forEach(item=>{
+  const card=document.createElement("article");card.className="event-item";
+  const title=document.createElement("h3");title.textContent=item.title;card.appendChild(title);
+  const meta=document.createElement("div");meta.className="event-meta";[item.date,item.country||"ไม่ระบุประเทศ","ทั่วไป"].forEach(value=>{const span=document.createElement("span");span.textContent=value;meta.appendChild(span)});card.appendChild(meta);
+  const source=document.createElement("div");source.className="event-source";const link=document.createElement("a");link.href=item.url;link.target="_blank";link.rel="noopener noreferrer";link.textContent="เปิดแหล่งข่าว";source.appendChild(link);card.appendChild(source);
+  const tools=document.createElement("div");tools.className="event-tools";const status=document.createElement("span");status.className="event-status"+(item.status==="verified"?" verified":"");status.textContent=item.status==="verified"?"ตรวจสอบแล้ว":"รอตรวจสอบ";tools.appendChild(status);
+  const select=document.createElement("select");select.setAttribute("aria-label","สถานะการตรวจสอบ");[["pending","รอตรวจสอบ"],["verified","ตรวจสอบแล้ว"],["rejected","ไม่รับรอง"]].forEach(([value,label])=>{const option=document.createElement("option");option.value=value;option.textContent=label;select.appendChild(option)});select.value=item.status||"pending";select.addEventListener("change",()=>{const all=loadEvents(),target=all.find(x=>x.id===item.id);if(target){target.status=select.value;if(saveEvents(all))renderEvents();else setEventMessage("บันทึกไม่สำเร็จ พื้นที่จัดเก็บใน Browser อาจเต็ม")}});tools.appendChild(select);
+  const remove=document.createElement("button");remove.type="button";remove.textContent="ลบ";remove.addEventListener("click",()=>{if(!confirm("ต้องการลบรายการนี้หรือไม่?"))return;const all=loadEvents().filter(x=>x.id!==item.id);if(saveEvents(all))renderEvents();else setEventMessage("ลบรายการไม่สำเร็จ")});tools.appendChild(remove);card.appendChild(tools);list.appendChild(card);
+ });
+}
+document.getElementById("eventDateLabel").textContent=new Date().toLocaleDateString("th-TH",{year:"numeric",month:"short",day:"numeric"});
+document.getElementById("eventForm").addEventListener("submit",e=>{
+ e.preventDefault();const title=document.getElementById("eventTitle").value.trim(),rawUrl=document.getElementById("eventUrl").value.trim(),country=document.getElementById("eventCountry").selectedOptions[0]?.textContent||"";
+ if(!title||!rawUrl){setEventMessage("กรุณากรอกเหตุการณ์และ URL แหล่งข่าว");return}
+ let parsed;try{parsed=new URL(rawUrl)}catch(err){setEventMessage("URL ไม่ถูกต้อง กรุณาตรวจสอบลิงก์");return}
+ if(parsed.protocol!=="https:"&&parsed.protocol!=="http:"){setEventMessage("รองรับเฉพาะ URL ที่ขึ้นต้นด้วย http:// หรือ https://");return}
+ const items=loadEvents();items.push({id:String(Date.now())+"-"+Math.random().toString(36).slice(2,7),title,url:parsed.href,country,date:localToday(),category:"ทั่วไป",status:"pending"});
+ if(!saveEvents(items)){setEventMessage("บันทึกไม่สำเร็จ Browser อาจปิดกั้นพื้นที่จัดเก็บหรือมีพื้นที่ไม่เพียงพอ");return}
+ e.target.reset();setEventMessage("บันทึกแล้ว โดยตั้งสถานะเป็นรอตรวจสอบ");renderEvents();
+});
+renderEvents();
+maps.dash=initMap("mapDash");maps.full=initMap("mapFull");
+const initialCountryCache=loadCountryDatabase();countries=initialCountryCache&&initialCountryCache.countries&&initialCountryCache.countries.length?initialCountryCache.countries:fallbackCountries;applyCountryDatabase();refreshCountryDatabase();
+document.getElementById("refreshCountryData").addEventListener("click",refreshCountryDatabase);
+document.getElementById("countrySearch").addEventListener("input",renderCountries);
+document.getElementById("countryRegion").addEventListener("change",renderCountries);
+document.getElementById("closeDetail").addEventListener("click",()=>document.getElementById("countryDetail").style.display="none");
+document.getElementById("regionFilter").addEventListener("change",renderMapMarkers);
 </script>
 </body></html>
