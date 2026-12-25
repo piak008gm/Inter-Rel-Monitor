@@ -35,11 +35,19 @@ def fetch_latest_indicator(code):
     if not isinstance(payload, list) or len(payload) < 2 or not isinstance(payload[1], list):
         raise RuntimeError(f"Unexpected World Bank indicator response for {code}")
     values = {}
-    for row in payload[1]:
-        country_code = (row.get("country") or {}).get("id")
-        value = row.get("value")
-        if country_code and value is not None:
-            values[country_code] = {"value": value, "year": row.get("date"), "indicatorCode": code}
+    metadata = payload[0] or {}
+    pages = int(metadata.get("pages", 1))
+    for page in range(1, pages + 1):
+        page_payload = payload if page == 1 else get_json(url + f"&page={page}")
+        if not isinstance(page_payload, list) or len(page_payload) < 2 or not isinstance(page_payload[1], list):
+            raise RuntimeError(f"Unexpected World Bank indicator response for {code}, page={page}")
+        for row in page_payload[1]:
+            # country.id is commonly ISO alpha-2; countryiso3code matches the
+            # World Bank country metadata key used by the country snapshot.
+            country_code = row.get("countryiso3code") or (row.get("country") or {}).get("id")
+            value = row.get("value")
+            if country_code and value is not None:
+                values[country_code] = {"value": value, "year": row.get("date"), "indicatorCode": code}
     return values
 
 def main():
