@@ -11,6 +11,11 @@ INDICATORS = {
     "population": {"code": "SP.POP.TOTL", "label": "Population, total"},
     "gdp": {"code": "NY.GDP.MKTP.CD", "label": "GDP (current US$)"},
     "gdpPerCapita": {"code": "NY.GDP.PCAP.CD", "label": "GDP per capita (current US$)"},
+    "militaryExpenditure": {"code": "MS.MIL.XPND.GD.ZS", "label": "Military expenditure (% of GDP)"},
+    "exports": {"code": "NE.EXP.GNFS.ZS", "label": "Exports of goods and services (% of GDP)"},
+    "imports": {"code": "NE.IMP.GNFS.ZS", "label": "Imports of goods and services (% of GDP)"},
+    "trade": {"code": "NE.TRD.GNFS.ZS", "label": "Trade (% of GDP)"},
+    "fdiNetInflows": {"code": "BN.KLT.DINV.CD", "label": "Foreign direct investment, net inflows (BoP, current US$)"},
 }
 
 def get_json(url):
@@ -84,7 +89,7 @@ def main():
         raise RuntimeError("No country/economy records passed validation")
     OUT.parent.mkdir(parents=True, exist_ok=True)
     payload = {
-        "schemaVersion": 2,
+        "schemaVersion": 3,
         "source": "World Bank Open Data",
         "sourceUrl": f"{BASE}/country?format=json&per_page=400",
         "indicatorDefinitions": INDICATORS,
