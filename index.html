@@ -96,14 +96,11 @@ document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",(
 document.getElementById("menuBtn").addEventListener("click",toggleSidebar);document.getElementById("sidebarBackdrop").addEventListener("click",closeSidebar);document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSidebar()});
 function initMap(id) {
  const m=L.map(id).setView([22,105],2);
- const primaryTiles=L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",{maxZoom:19,subdomains:"abcd",attribution:'&copy; OpenStreetMap contributors &copy; CARTO'}).addTo(m);
- let fallbackActivated=false;
- primaryTiles.on("tileerror",()=>{
-  if(fallbackActivated)return;
-  fallbackActivated=true;
-  const fallbackTiles=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,attribution:"Tiles &copy; Esri"});
-  fallbackTiles.addTo(m);
-  m.removeLayer(primaryTiles);
+ const primaryTiles=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,attribution:"Tiles &copy; Esri, HERE, Garmin, USGS and contributors"}).addTo(m);
+ primaryTiles.once("tileerror",()=>{
+  const notice=L.control({position:"bottomleft"});
+  notice.onAdd=()=>{const el=L.DomUtil.create("div");el.style.cssText="background:white;padding:6px 10px;border-radius:4px;color:#17283d";el.textContent="โหลดแผนที่พื้นหลังไม่สำเร็จ";return el;};
+  notice.addTo(m);
  });
  return m;
 }
