@@ -15,7 +15,7 @@ INDICATORS = {
     "exports": {"code": "NE.EXP.GNFS.ZS", "label": "Exports of goods and services (% of GDP)"},
     "imports": {"code": "NE.IMP.GNFS.ZS", "label": "Imports of goods and services (% of GDP)"},
     "trade": {"code": "NE.TRD.GNFS.ZS", "label": "Trade (% of GDP)"},
-    "fdiNetInflows": {"code": "BN.KLT.DINV.CD", "label": "Foreign direct investment, net inflows (BoP, current US$)"},
+    "fdiNetInflows": {"code": "BN.KLT.DINV.CD", "label": "Foreign direct investment, net (BoP, current US$)"},
 }
 
 def get_json(url):
