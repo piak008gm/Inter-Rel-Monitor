@@ -48,7 +48,7 @@
    <div class="head"><div><div class="eyebrow">COUNTRY PROFILES</div><h1>ข้อมูลประเทศ</h1><p>เลือกประเทศเพื่อดูข้อมูลพื้นฐานและสถานะการประเมิน</p></div></div>
    <div class="panel"><div class="panelbody"><div class="controls"><input id="countrySearch" placeholder="ค้นหาชื่อประเทศ..."><select id="countryRegion"><option value="all">ทุกภูมิภาค</option></select></div><small class="muted" id="countryDataUpdated" style="display:block;margin-top:10px">แหล่งข้อมูล: World Bank API</small></div></div>
    <div class="countrylist" id="countryList"></div>
-   <div class="panel" id="countryDetail" style="display:none"><div class="panelhead"><h2 id="detailName">Country Profile</h2><button id="closeDetail">ปิด</button></div><div class="panelbody"><div class="detailgrid" id="detailFields"></div><h3 style="font-size:13px;margin:18px 0 4px">ข้อมูลเศรษฐกิจพื้นฐาน</h3><div class="muted" style="font-size:11px;margin-bottom:8px">ใช้ค่าล่าสุดที่ World Bank เผยแพร่ โดยแสดงปีข้อมูลแยกในแต่ละตัวชี้วัด</div><div class="detailgrid" id="economicFields"></div><h3 style="font-size:13px;margin:18px 0 4px">Relationship Assessment</h3><div class="muted" style="font-size:11px">ยังไม่มีการประเมินที่ผ่านการตรวจสอบ</div><div id="dimensionList"></div></div></div>
+   <div class="panel" id="countryDetail" style="display:none"><div class="panelhead"><h2 id="detailName">Country Profile</h2><button id="closeDetail">ปิด</button></div><div class="panelbody"><div class="detailgrid" id="detailFields"></div><h3 style="font-size:13px;margin:18px 0 4px">ข้อมูลเศรษฐกิจพื้นฐาน</h3><div class="muted" style="font-size:11px;margin-bottom:8px">ใช้ค่าล่าสุดที่ World Bank เผยแพร่ โดยแสดงปีข้อมูลแยกในแต่ละตัวชี้วัด</div><div class="detailgrid" id="economicFields"></div><h3 style="font-size:13px;margin:18px 0 4px">ความมั่นคง การค้า และการลงทุน</h3><div class="muted" style="font-size:11px;margin-bottom:8px">ข้อมูลล่าสุดที่ World Bank เผยแพร่ แต่ละรายการแสดงปีข้อมูลของตนเอง</div><div class="detailgrid" id="strategicEconomicFields"></div><h3 style="font-size:13px;margin:18px 0 4px">Relationship Assessment</h3><div class="muted" style="font-size:11px">ยังไม่มีการประเมินที่ผ่านการตรวจสอบ</div><div id="dimensionList"></div></div></div>
   </section>
   <section class="view" id="situation">
    <div class="head"><div><div class="eyebrow">SITUATION MONITOR</div><h1>ติดตามสถานการณ์</h1><p>รวบรวมเหตุการณ์สำคัญพร้อมแหล่งที่มาและวันเวลาที่เผยแพร่</p></div></div>
@@ -151,6 +151,25 @@ function openCountry(code) {
    note.textContent="ปีข้อมูล "+(item.year||"ไม่ระบุ")+" · World Bank";
   } else {bold.textContent="ไม่มีข้อมูล";note.textContent="World Bank ยังไม่มีค่าที่เผยแพร่";}
   box.append(small,bold,note);econGrid.appendChild(box);
+ });
+ const strategicRows=[
+  ["รายจ่ายทางทหาร (% GDP)",economic.militaryExpenditure,"% GDP"],
+  ["การส่งออกสินค้าและบริการ",economic.exports,"% GDP"],
+  ["การนำเข้าสินค้าและบริการ",economic.imports,"% GDP"],
+  ["การค้าโดยรวม",economic.trade,"% GDP"],
+  ["เงินลงทุนโดยตรงจากต่างประเทศสุทธิ (FDI)",economic.fdiNetInflows,"US$"]
+ ];
+ const strategicGrid=document.getElementById("strategicEconomicFields");strategicGrid.replaceChildren();
+ strategicRows.forEach(([label,item,unit])=>{
+  const box=document.createElement("div");box.className="field";
+  const small=document.createElement("small"),bold=document.createElement("b"),note=document.createElement("small");
+  small.textContent=label;
+  if(item&&item.value!==null&&item.value!==undefined){
+   const value=Number(item.value);
+   bold.textContent=(Number.isFinite(value)?value.toLocaleString("en-US",{maximumFractionDigits:2}):"ไม่มีข้อมูล")+" "+unit;
+   note.textContent="ปีข้อมูล "+(item.year||"ไม่ระบุ")+" · World Bank";
+  } else {bold.textContent="ไม่มีข้อมูล";note.textContent="World Bank ยังไม่มีค่าที่เผยแพร่";}
+  box.append(small,bold,note);strategicGrid.appendChild(box);
  });
  const dimensionList=document.getElementById("dimensionList");dimensionList.replaceChildren();
  dimensions.forEach(d=>{const row=document.createElement("div");row.className="dimension";const label=document.createElement("span"),value=document.createElement("b");label.textContent=d;value.className="muted";value.textContent="ยังไม่มีข้อมูลประเมิน";row.append(label,value);dimensionList.appendChild(row)});
