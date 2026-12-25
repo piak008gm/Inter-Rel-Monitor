@@ -207,7 +207,7 @@ async function fetchLatestEconomicIndicators() {
    const payload=await response.json();
    if(!Array.isArray(payload)||!Array.isArray(payload[1]))throw new Error("รูปแบบตัวชี้วัดไม่ถูกต้อง: "+code);
    const values={};
-   payload[1].forEach(row=>{const id=row.country&&row.country.id;if(id&&row.value!==null)values[id]={value:row.value,year:row.date,indicatorCode:code}});
+   payload[1].forEach(row=>{const id=row.countryiso3code||(row.country&&row.country.id);if(id&&row.value!==null)values[id]={value:row.value,year:row.date,indicatorCode:code}});
    return [key,values];
   } catch(error) {console.warn("World Bank indicator unavailable:",code,error);return [key,{}]}
  }));
