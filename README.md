@@ -7,7 +7,7 @@ A lightweight first release focused on ease of use. The initial version is a sta
 3. **Country Profiles** — basic country information and six relationship-assessment dimensions.
 4. **Situation Monitor** — a lightweight manual event register. Users only need to enter an event summary and source URL; country is optional, while date and the initial review status are set automatically.
 
-The country directory is sourced from the World Bank Country API. It includes World Bank country/economy identifiers (which may fall back to World Bank codes where ISO codes are unavailable), names, capital cities, geographic coordinates, World Bank regions, income groups, and lending classifications. Aggregate rows are excluded. Thai-language names are used when the API provides them; otherwise the English name is retained. The app first looks for the shared static snapshot at `data/countries.json`, then falls back to the World Bank API, and caches the retrieved copy in the current browser (localStorage). Users can refresh the database manually. If online sources are unavailable, the app uses the last cached copy or a small fallback list.
+The country directory is sourced from the World Bank Country API. It includes World Bank country/economy identifiers (which may fall back to World Bank codes where ISO codes are unavailable), names, capital cities, geographic coordinates, World Bank regions, income groups, and lending classifications. Country profiles also include the latest available population, GDP (current US$), and GDP per capita (current US$) observations. Each indicator retains its own observation year; missing values are displayed as unavailable rather than estimated. Aggregate rows are excluded. Thai-language names are used when the API provides them; otherwise the English name is retained. The app first looks for the shared static snapshot at `data/countries.json`, then falls back to the World Bank API, and caches the retrieved copy in the current browser (localStorage). Users can refresh the database manually. If online sources are unavailable, the app uses the last cached copy or a small fallback list.
 
 ## V1 design principles
 
@@ -37,7 +37,7 @@ Open `index.html` in a browser. An internet connection is required for Leaflet a
 
 ## Refresh the shared country database
 
-The repository includes `scripts/update_country_database.py` and `.github/workflows/refresh-country-database.yml`. The workflow can be run manually from GitHub Actions and is configured for a weekly refresh. It writes `data/countries.json`, which the app uses as its shared static snapshot. The scheduled workflow becomes active on the repository's default branch after this change is merged there. Until the first successful workflow run creates the snapshot, the app falls back to the World Bank API and then to its browser cache.
+The repository includes `scripts/update_country_database.py` and `.github/workflows/refresh-country-database.yml`. The workflow can be run manually from GitHub Actions and is configured for a weekly refresh. It retrieves country metadata plus the latest non-empty observations for population (`SP.POP.TOTL`), GDP (`NY.GDP.MKTP.CD`), and GDP per capita (`NY.GDP.PCAP.CD`). It writes `data/countries.json`, which the app uses as its shared static snapshot. The scheduled workflow becomes active on the repository's default branch after this change is merged there. Until the first successful workflow run creates the snapshot, the app falls back to the World Bank API and then to its browser cache.
 
 ## Deploy to Cloudflare Pages
 
@@ -53,7 +53,7 @@ Deployment has not been performed as part of this change.
 ## Later development path
 
 1. Confirm the V1 navigation and map work well on desktop and mobile.
-2. Add population, GDP, and GDP-per-capita indicators with their observation years, keeping source metadata and missing values explicit.
+2. Extend the economic indicator set only when useful, preserving the observation year, source metadata, and missing values.
 3. Maintain the simple, human-entered event list with source URLs. V1 stores event entries in the current browser only (localStorage); records do not sync across devices or browsers and may be lost if site data is cleared.
 4. Add a clear evidence-based workflow for relationship assessments.
 5. Consider backend, live feeds, authentication, and AI only when a demonstrated need exists.
