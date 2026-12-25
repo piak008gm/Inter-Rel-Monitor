@@ -28,25 +28,25 @@
 </aside>
 <button class="sidebar-backdrop" id="sidebarBackdrop" type="button" aria-label="ปิดเมนู" tabindex="-1"></button>
 <main>
- <header class="top"><div style="display:flex;align-items:center;gap:10px"><button class="menu" id="menuBtn" aria-label="เปิดเมนู" aria-controls="sidebar" aria-expanded="false">☰</button><strong id="crumb">Dashboard</strong></div><span class="status">ข้อมูลตัวอย่าง · ยังไม่ใช่ข้อมูลสด</span></header>
+ <header class="top"><div style="display:flex;align-items:center;gap:10px"><button class="menu" id="menuBtn" aria-label="เปิดเมนู" aria-controls="sidebar" aria-expanded="false">☰</button><strong id="crumb">Dashboard</strong></div><span class="status" id="dataStatus">กำลังเตรียมฐานข้อมูลประเทศ...</span></header>
  <div class="content">
   <section class="view active" id="dashboard">
    <div class="head"><div><div class="eyebrow">GLOBAL OVERVIEW</div><h1>Inter-Rel Monitor</h1><p>ติดตามภาพรวมความสัมพันธ์ระหว่างประเทศ โดยเน้นเอเชียแปซิฟิกและอินโดแปซิฟิก</p></div></div>
    <div class="cards">
-    <div class="card"><small>ประเทศในชุดข้อมูลเริ่มต้น</small><b id="countryCount">8</b></div>
+    <div class="card"><small>ประเทศ/เขตเศรษฐกิจในฐานข้อมูล</small><b id="countryCount">—</b></div>
     <div class="card"><small>การประเมินความสัมพันธ์ที่ยืนยันแล้ว</small><b>0</b></div>
     <div class="card"><small>เหตุการณ์ที่ตรวจสอบแล้ว</small><b>0</b></div>
    </div>
    <div class="panel"><div class="panelhead"><h2>แผนที่ภาพรวม</h2><button class="controls" onclick="showView('mapview')">เปิดแผนที่</button></div><div id="mapDash" class="map"></div></div>
-   <div class="notice">เวอร์ชันแรกใช้ข้อมูลประเทศตัวอย่างเพื่อทดสอบระบบ ยังไม่มีการแสดงคะแนนความสัมพันธ์หรือเหตุการณ์จริงจนกว่าจะมีแหล่งข้อมูลและหลักฐานที่ตรวจสอบได้</div>
+   <div class="notice" id="countryDataNote">ฐานข้อมูลประเทศดึงจาก World Bank API และบันทึกสำเนาไว้ใน Browser นี้ ข้อมูลความสัมพันธ์ยังไม่มีการประเมิน</div>
   </section>
   <section class="view" id="mapview">
    <div class="head"><div><div class="eyebrow">INTERACTIVE MAP</div><h1>แผนที่ความสัมพันธ์ระหว่างประเทศ</h1><p>เลือกประเทศบนแผนที่เพื่อเปิดข้อมูลพื้นฐาน</p></div></div>
-   <div class="panel"><div class="panelhead"><h2>World Map</h2><div class="controls"><select id="regionFilter"><option value="all">ทุกภูมิภาค</option><option value="Asia-Pacific">เอเชียแปซิฟิก</option><option value="Europe">ยุโรป</option><option value="Middle East">ตะวันออกกลาง</option></select></div></div><div id="mapFull" class="map"></div></div>
+   <div class="panel"><div class="panelhead"><h2>World Map</h2><div class="controls"><select id="regionFilter"><option value="all">ทุกภูมิภาค</option></select><button class="event-button" id="refreshCountryData" type="button">อัปเดตฐานข้อมูล</button></div></div><div id="mapFull" class="map"></div></div>
   </section>
   <section class="view" id="countries">
    <div class="head"><div><div class="eyebrow">COUNTRY PROFILES</div><h1>ข้อมูลประเทศ</h1><p>เลือกประเทศเพื่อดูข้อมูลพื้นฐานและสถานะการประเมิน</p></div></div>
-   <div class="panel"><div class="panelbody"><div class="controls"><input id="countrySearch" placeholder="ค้นหาชื่อประเทศ..."><select id="countryRegion"><option value="all">ทุกภูมิภาค</option><option>Asia-Pacific</option><option>Europe</option><option>Middle East</option></select></div></div></div>
+   <div class="panel"><div class="panelbody"><div class="controls"><input id="countrySearch" placeholder="ค้นหาชื่อประเทศ..."><select id="countryRegion"><option value="all">ทุกภูมิภาค</option></select></div><small class="muted" id="countryDataUpdated" style="display:block;margin-top:10px">แหล่งข้อมูล: World Bank API</small></div></div>
    <div class="countrylist" id="countryList"></div>
    <div class="panel" id="countryDetail" style="display:none"><div class="panelhead"><h2 id="detailName">Country Profile</h2><button id="closeDetail">ปิด</button></div><div class="panelbody"><div class="detailgrid" id="detailFields"></div><h3 style="font-size:13px;margin:18px 0 4px">Relationship Assessment</h3><div class="muted" style="font-size:11px">ยังไม่มีการประเมินที่ผ่านการตรวจสอบ</div><div id="dimensionList"></div></div></div>
   </section>
@@ -76,15 +76,16 @@
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script>
-const countries=[
- {name:"Thailand",th:"ไทย",capital:"Bangkok",region:"Asia-Pacific",lat:15.87,lng:100.99},
- {name:"China",th:"จีน",capital:"Beijing",region:"Asia-Pacific",lat:35.86,lng:104.19},
- {name:"United States",th:"สหรัฐอเมริกา",capital:"Washington, D.C.",region:"Asia-Pacific",lat:37.09,lng:-95.71},
- {name:"Japan",th:"ญี่ปุ่น",capital:"Tokyo",region:"Asia-Pacific",lat:36.2,lng:138.25},
- {name:"India",th:"อินเดีย",capital:"New Delhi",region:"Asia-Pacific",lat:20.59,lng:78.96},
- {name:"Australia",th:"ออสเตรเลีย",capital:"Canberra",region:"Asia-Pacific",lat:-25.27,lng:133.77},
- {name:"Russia",th:"รัสเซีย",capital:"Moscow",region:"Europe",lat:61.52,lng:105.3},
- {name:"Saudi Arabia",th:"ซาอุดีอาระเบีย",capital:"Riyadh",region:"Middle East",lat:23.88,lng:45.07}
+let countries = [];
+const fallbackCountries = [
+ {name:"Thailand",th:"Thailand",capital:"Bangkok",region:"East Asia & Pacific",lat:15.87,lng:100.99,iso3:"THA",iso2:"TH"},
+ {name:"China",th:"China",capital:"Beijing",region:"East Asia & Pacific",lat:35.86,lng:104.19,iso3:"CHN",iso2:"CN"},
+ {name:"United States",th:"United States",capital:"Washington, D.C.",region:"North America",lat:37.09,lng:-95.71,iso3:"USA",iso2:"US"},
+ {name:"Japan",th:"Japan",capital:"Tokyo",region:"East Asia & Pacific",lat:36.2,lng:138.25,iso3:"JPN",iso2:"JP"},
+ {name:"India",th:"India",capital:"New Delhi",region:"South Asia",lat:20.59,lng:78.96,iso3:"IND",iso2:"IN"},
+ {name:"Australia",th:"Australia",capital:"Canberra",region:"East Asia & Pacific",lat:-25.27,lng:133.77,iso3:"AUS",iso2:"AU"},
+ {name:"Russian Federation",th:"Russian Federation",capital:"Moscow",region:"Europe & Central Asia",lat:61.52,lng:105.3,iso3:"RUS",iso2:"RU"},
+ {name:"Saudi Arabia",th:"Saudi Arabia",capital:"Riyadh",region:"Middle East, North Africa, Afghanistan & Pakistan",lat:23.88,lng:45.07,iso3:"SAU",iso2:"SA"}
 ];
 const dimensions=["Military","Diplomatic","Government","Societal","Trade","Economic Policy"];
 let maps={};
@@ -93,10 +94,92 @@ function toggleSidebar(){const opening=!document.getElementById("sidebar").class
 function showView(id){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===id));document.getElementById("crumb").textContent=({dashboard:"Dashboard",mapview:"Interactive Map",countries:"Country Profiles",situation:"Situation Monitor"})[id];closeSidebar();if(id==="mapview"&&maps.full)setTimeout(()=>maps.full.invalidateSize(),180);if(id==="dashboard"&&maps.dash)setTimeout(()=>maps.dash.invalidateSize(),180)}
 document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
 document.getElementById("menuBtn").addEventListener("click",toggleSidebar);document.getElementById("sidebarBackdrop").addEventListener("click",closeSidebar);document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSidebar()});
-function initMap(id,addMarkers=true){const m=L.map(id).setView([22,105],2);L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:'&copy; OpenStreetMap'}).addTo(m);if(addMarkers) countries.forEach(c=>L.circleMarker([c.lat,c.lng],{radius:6,color:"#fff",weight:2,fillColor:"#245f9e",fillOpacity:.9}).addTo(m).bindPopup('<b>'+c.th+' ('+c.name+')</b><br>'+c.capital+'<br><a href="#" onclick="openCountry(\''+c.name+'\');return false">ดูข้อมูลประเทศ</a>'));return m}
-function renderCountries(){const q=document.getElementById("countrySearch").value.trim().toLowerCase(),r=document.getElementById("countryRegion").value;const filtered=countries.filter(c=>(r==="all"||c.region===r)&&(!q||c.name.toLowerCase().includes(q)||c.th.includes(q)));document.getElementById("countryList").innerHTML=filtered.map(c=>'<button class="country" onclick="openCountry(\''+c.name+'\')"><b>'+c.th+' · '+c.name+'</b><small>'+c.region+' · เมืองหลวง '+c.capital+'</small></button>').join("")||'<div class="empty">ไม่พบประเทศที่ค้นหา</div>'}
-function openCountry(name){const c=countries.find(x=>x.name===name);if(!c)return;showView("countries");document.getElementById("detailName").textContent=c.th+" · "+c.name;document.getElementById("detailFields").innerHTML=[["ชื่อประเทศ",c.th+" ("+c.name+")"],["เมืองหลวง",c.capital],["ภูมิภาค",c.region],["สถานะข้อมูล","ข้อมูลพื้นฐานตัวอย่าง"]].map(x=>'<div class="field"><small>'+x[0]+'</small><b>'+x[1]+'</b></div>').join("");document.getElementById("dimensionList").innerHTML=dimensions.map(d=>'<div class="dimension"><span>'+d+'</span><b class="muted">ยังไม่มีข้อมูลประเมิน</b></div>').join("");document.getElementById("countryDetail").style.display="block";document.getElementById("countryDetail").scrollIntoView({behavior:"smooth",block:"start"})}
-document.getElementById("countrySearch").addEventListener("input",renderCountries);document.getElementById("countryRegion").addEventListener("change",renderCountries);document.getElementById("closeDetail").addEventListener("click",()=>document.getElementById("countryDetail").style.display="none");document.getElementById("regionFilter").addEventListener("change",e=>{const region=e.target.value;countries.forEach((c,i)=>{const marker=maps.fullMarkers[i];if(region==="all"||c.region===region)marker.addTo(maps.full);else maps.full.removeLayer(marker)})});
+function initMap(id) {
+ const m=L.map(id).setView([22,105],2);
+ L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:'&copy; OpenStreetMap'}).addTo(m);
+ return m;
+}
+function renderMapMarkers() {
+ ["dash","full"].forEach(key=>{
+  const map=maps[key]; if(!map)return;
+  if(maps[key+"Markers"])maps[key+"Markers"].forEach(marker=>map.removeLayer(marker));
+  maps[key+"Markers"]=[];
+  countries.forEach(c=>{
+   if(!Number.isFinite(c.lat)||!Number.isFinite(c.lng))return;
+   const marker=L.circleMarker([c.lat,c.lng],{radius:5,color:"#fff",weight:1,fillColor:"#245f9e",fillOpacity:.88});
+   const popup=document.createElement("div"),strong=document.createElement("b"),cap=document.createElement("span"),a=document.createElement("a");
+   strong.textContent=(c.th||c.name)+" ("+c.name+")"; cap.textContent=c.capital||"ไม่ระบุเมืองหลวง";
+   a.href="#"; a.textContent="ดูข้อมูลประเทศ"; a.addEventListener("click",e=>{e.preventDefault();openCountry(c.iso3)});
+   popup.append(strong,document.createElement("br"),cap,document.createElement("br"),a); marker.bindPopup(popup);
+   maps[key+"Markers"].push(marker);
+   if(key==="dash"||document.getElementById("regionFilter").value==="all"||c.region===document.getElementById("regionFilter").value)marker.addTo(map);
+  });
+ });
+}
+function renderCountries() {
+ const q=document.getElementById("countrySearch").value.trim().toLowerCase(),r=document.getElementById("countryRegion").value;
+ const filtered=countries.filter(c=>(r==="all"||c.region===r)&&(!q||c.name.toLowerCase().includes(q)||(c.th||"").toLowerCase().includes(q)||c.iso3.toLowerCase()===q||c.iso2.toLowerCase()===q));
+ const list=document.getElementById("countryList"); list.replaceChildren();
+ if(!filtered.length){const empty=document.createElement("div");empty.className="empty";empty.textContent="ไม่พบประเทศที่ค้นหา";list.appendChild(empty);return}
+ filtered.forEach(c=>{
+  const button=document.createElement("button");button.className="country";button.type="button";button.addEventListener("click",()=>openCountry(c.iso3));
+  const title=document.createElement("b"),sub=document.createElement("small");
+  title.textContent=(c.th||c.name)+" · "+c.name;sub.textContent=(c.region||"ไม่ระบุภูมิภาค")+" · เมืองหลวง "+(c.capital||"ไม่ระบุ");
+  button.append(title,sub);list.appendChild(button);
+ });
+}
+function openCountry(code) {
+ const c=countries.find(x=>x.iso3===code||x.name===code);if(!c)return;
+ showView("countries");document.getElementById("detailName").textContent=(c.th||c.name)+" · "+c.name;
+ const fields=[["รหัส ISO",c.iso2+" / "+c.iso3],["เมืองหลวง",c.capital||"ไม่มีข้อมูล"],["ภูมิภาค",c.region||"ไม่มีข้อมูล"],["กลุ่มรายได้",c.incomeLevel||"ไม่มีข้อมูล"],["พิกัดเมืองหลวง",Number.isFinite(c.lat)&&Number.isFinite(c.lng)?c.lat.toFixed(4)+", "+c.lng.toFixed(4):"ไม่มีข้อมูล"],["ประเภทเงินกู้ World Bank",c.lendingType||"ไม่มีข้อมูล"],["แหล่งข้อมูล","World Bank Open Data"],["ปรับปรุงฐานข้อมูล",c.snapshotDate||"ไม่ระบุ"]];
+ const grid=document.getElementById("detailFields");grid.replaceChildren();
+ fields.forEach(([label,value])=>{const box=document.createElement("div");box.className="field";const small=document.createElement("small"),bold=document.createElement("b");small.textContent=label;bold.textContent=value;box.append(small,bold);grid.appendChild(box)});
+ const dimensionList=document.getElementById("dimensionList");dimensionList.replaceChildren();
+ dimensions.forEach(d=>{const row=document.createElement("div");row.className="dimension";const label=document.createElement("span"),value=document.createElement("b");label.textContent=d;value.className="muted";value.textContent="ยังไม่มีข้อมูลประเมิน";row.append(label,value);dimensionList.appendChild(row)});
+ document.getElementById("countryDetail").style.display="block";document.getElementById("countryDetail").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function populateRegionFilters() {
+ const regions=[...new Set(countries.map(c=>c.region).filter(Boolean))].sort();
+ ["regionFilter","countryRegion"].forEach(id=>{
+  const select=document.getElementById(id),current=select.value;select.replaceChildren();
+  const all=document.createElement("option");all.value="all";all.textContent="ทุกภูมิภาค";select.appendChild(all);
+  regions.forEach(region=>{const option=document.createElement("option");option.value=region;option.textContent=region;select.appendChild(option)});
+  select.value=regions.includes(current)?current:"all";
+ });
+}
+function loadCountryDatabase(){try{return JSON.parse(localStorage.getItem("irm_country_database_v1")||"null")}catch(e){return null}}
+function applyCountryDatabase() {
+ populateRegionFilters();renderCountries();renderMapMarkers();
+ document.getElementById("countryCount").textContent=countries.length.toLocaleString("en-US");
+ const cached=loadCountryDatabase(),date=cached&&cached.updatedAt;
+ document.getElementById("countryDataUpdated").textContent="แหล่งข้อมูล: World Bank Open Data · "+(date?"บันทึกสำเนา "+new Date(date).toLocaleString("th-TH"):"กำลังใช้ข้อมูลชุดสำรอง");
+ document.getElementById("dataStatus").textContent=date?"World Bank · "+new Date(date).toLocaleDateString("th-TH"):"ข้อมูลสำรอง";
+ document.getElementById("countryDataNote").textContent="ฐานข้อมูลมี "+countries.length.toLocaleString("en-US")+" ประเทศ/เขตเศรษฐกิจ จาก World Bank Open Data · จัดเก็บสำเนาใน Browser นี้ · คะแนนความสัมพันธ์ยังไม่มีการประเมิน";
+ const eventSelect=document.getElementById("eventCountry"),selected=eventSelect.value;eventSelect.replaceChildren();
+ const blank=document.createElement("option");blank.value="";blank.textContent="ไม่ระบุ";eventSelect.appendChild(blank);
+ countries.slice().sort((x,y)=>x.name.localeCompare(y.name)).forEach(c=>{const option=document.createElement("option");option.value=c.iso3;option.textContent=(c.th||c.name)+" · "+c.name;eventSelect.appendChild(option)});
+ eventSelect.value=selected;
+}
+async function refreshCountryDatabase() {
+ const status=document.getElementById("dataStatus"),button=document.getElementById("refreshCountryData");status.textContent="กำลังดึงข้อมูลจาก World Bank...";button.disabled=true;
+ try {
+  const response=await fetch("https://api.worldbank.org/v2/country?format=json&per_page=400",{headers:{Accept:"application/json"}});
+  if(!response.ok)throw new Error("World Bank API HTTP "+response.status);
+  const payload=await response.json();if(!Array.isArray(payload)||!Array.isArray(payload[1]))throw new Error("รูปแบบข้อมูลจาก World Bank ไม่ถูกต้อง");
+  const source=payload[1].filter(x=>x&&x.region&&x.region.value&&x.region.value.trim()!=="Aggregates"&&/^[A-Z]{3}$/.test(x.id||"")&&x.iso2Code);
+  if(!source.length)throw new Error("ไม่พบข้อมูลประเทศที่ใช้งานได้");
+  let thaiNames={};
+  try {const tr=await fetch("https://api.worldbank.org/v2/th/country?format=json&per_page=400",{headers:{Accept:"application/json"}});if(tr.ok){const tp=await tr.json();if(Array.isArray(tp)&&Array.isArray(tp[1]))thaiNames=Object.fromEntries(tp[1].filter(x=>x&&x.id&&x.name).map(x=>[x.id,x.name]))}} catch(e) {}
+  const snapshotDate=new Date().toISOString();
+  const normalized=source.map(x=>({iso3:x.id,iso2:x.iso2Code,name:x.name,th:thaiNames[x.id]||x.name,capital:x.capitalCity||"",region:x.region.value.trim(),regionCode:x.region.id||"",incomeLevel:x.incomeLevel?.value||"",incomeCode:x.incomeLevel?.id||"",lendingType:x.lendingType?.value||"",lat:x.latitude!==""?Number(x.latitude):null,lng:x.longitude!==""?Number(x.longitude):null,snapshotDate,source:"World Bank Open Data",sourceUrl:"https://api.worldbank.org/v2/country/"+x.iso2Code+"?format=json"}));
+  localStorage.setItem("irm_country_database_v1",JSON.stringify({updatedAt:snapshotDate,source:"World Bank Open Data",count:normalized.length,countries:normalized}));
+  countries=normalized;applyCountryDatabase();
+ } catch(error) {
+  const cached=loadCountryDatabase();
+  if(cached&&cached.countries&&cached.countries.length){countries=cached.countries;applyCountryDatabase();status.textContent="ใช้ฐานข้อมูลที่บันทึกไว้";document.getElementById("countryDataUpdated").textContent="ข้อมูลจาก World Bank · สำเนาล่าสุด "+new Date(cached.updatedAt).toLocaleString("th-TH")}
+  else {countries=fallbackCountries;applyCountryDatabase();status.textContent="ใช้ข้อมูลสำรอง · เชื่อมต่อ World Bank ไม่สำเร็จ";document.getElementById("countryDataNote").textContent="ยังดึงข้อมูลต้นทางไม่ได้ กำลังใช้ข้อมูลสำรองขนาดเล็กเพื่อให้ทดสอบหน้าจอได้";console.error(error)}
+ } finally {button.disabled=false}
+}
 function localToday(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 function loadEvents(){try{return JSON.parse(localStorage.getItem("irm_v1_events")||"[]")}catch(e){return []}}
 function saveEvents(items){try{localStorage.setItem("irm_v1_events",JSON.stringify(items));return true}catch(e){return false}}
@@ -114,10 +197,9 @@ function renderEvents(){
   const remove=document.createElement("button");remove.type="button";remove.textContent="ลบ";remove.addEventListener("click",()=>{if(!confirm("ต้องการลบรายการนี้หรือไม่?"))return;const all=loadEvents().filter(x=>x.id!==item.id);if(saveEvents(all))renderEvents();else setEventMessage("ลบรายการไม่สำเร็จ")});tools.appendChild(remove);card.appendChild(tools);list.appendChild(card);
  });
 }
-countries.forEach(c=>{const option=document.createElement("option");option.value=c.name;option.textContent=c.th+" · "+c.name;document.getElementById("eventCountry").appendChild(option)});
 document.getElementById("eventDateLabel").textContent=new Date().toLocaleDateString("th-TH",{year:"numeric",month:"short",day:"numeric"});
 document.getElementById("eventForm").addEventListener("submit",e=>{
- e.preventDefault();const title=document.getElementById("eventTitle").value.trim(),rawUrl=document.getElementById("eventUrl").value.trim(),country=document.getElementById("eventCountry").value;
+ e.preventDefault();const title=document.getElementById("eventTitle").value.trim(),rawUrl=document.getElementById("eventUrl").value.trim(),country=document.getElementById("eventCountry").selectedOptions[0]?.textContent||"";
  if(!title||!rawUrl){setEventMessage("กรุณากรอกเหตุการณ์และ URL แหล่งข่าว");return}
  let parsed;try{parsed=new URL(rawUrl)}catch(err){setEventMessage("URL ไม่ถูกต้อง กรุณาตรวจสอบลิงก์");return}
  if(parsed.protocol!=="https:"&&parsed.protocol!=="http:"){setEventMessage("รองรับเฉพาะ URL ที่ขึ้นต้นด้วย http:// หรือ https://");return}
@@ -126,7 +208,11 @@ document.getElementById("eventForm").addEventListener("submit",e=>{
  e.target.reset();setEventMessage("บันทึกแล้ว โดยตั้งสถานะเป็นรอตรวจสอบ");renderEvents();
 });
 renderEvents();
-renderCountries();document.getElementById("countryCount").textContent=countries.length;
-maps.dash=initMap("mapDash");maps.full=initMap("mapFull",false);maps.fullMarkers=[];countries.forEach(c=>{const marker=L.circleMarker([c.lat,c.lng],{radius:6,color:"#fff",weight:2,fillColor:"#245f9e",fillOpacity:.9}).bindPopup('<b>'+c.th+' ('+c.name+')</b><br>'+c.capital+'<br><a href="#" onclick="openCountry(\''+c.name+'\');return false">ดูข้อมูลประเทศ</a>');maps.fullMarkers.push(marker);marker.addTo(maps.full)});
+maps.dash=initMap("mapDash");maps.full=initMap("mapFull");refreshCountryDatabase();
+document.getElementById("refreshCountryData").addEventListener("click",refreshCountryDatabase);
+document.getElementById("countrySearch").addEventListener("input",renderCountries);
+document.getElementById("countryRegion").addEventListener("change",renderCountries);
+document.getElementById("closeDetail").addEventListener("click",()=>document.getElementById("countryDetail").style.display="none");
+document.getElementById("regionFilter").addEventListener("change",renderMapMarkers);
 </script>
 </body></html>
