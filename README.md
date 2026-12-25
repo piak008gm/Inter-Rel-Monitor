@@ -5,7 +5,7 @@ A lightweight first release focused on ease of use. The initial version is a sta
 1. **Dashboard** — a compact global overview.
 2. **Interactive Map** — a 2D map with selectable country markers and a simple regional filter.
 3. **Country Profiles** — basic country information and six relationship-assessment dimensions.
-4. **Situation Monitor** — a single place to review verified events and their source links when the source workflow is added.
+4. **Situation Monitor** — a lightweight manual event register. Users only need to enter an event summary and source URL; country is optional, while date and the initial review status are set automatically.
 
 The initial country list is a small demonstration dataset used to test navigation and map behavior. It is not a complete country database, and it contains no real relationship scores or verified events.
 
@@ -27,6 +27,7 @@ The initial country list is a small demonstration dataset used to test navigatio
 - AI provider integration and API-key management.
 - Automated relationship scoring, forecasting, alerts, and report exports.
 - Advanced DIME / Indicators Matrix workbench.
+- Cross-device synchronization for manually entered events.
 
 These can be considered for later versions after the V1 workflow has been tested.
 
@@ -49,7 +50,7 @@ Deployment has not been performed as part of this change.
 
 1. Confirm the V1 navigation and map work well on desktop and mobile.
 2. Replace the small demonstration country list with a verified country dataset.
-3. Add a simple, human-maintained event list with source URLs.
+3. Add a simple, human-maintained event list with source URLs. V1 stores entries in the current browser only (localStorage); records do not sync across devices or browsers and may be lost if site data is cleared.
 4. Add a clear evidence-based workflow for relationship assessments.
 5. Consider backend, live feeds, authentication, and AI only when a demonstrated need exists.
 
