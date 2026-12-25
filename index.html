@@ -147,7 +147,7 @@ function openCountry(code) {
   small.textContent=label;
   if(item&&item.value!==null&&item.value!==undefined){
    const value=Number(item.value);
-   bold.textContent=(Number.isFinite(value)?(label==="ประชากร"?Math.round(value).toLocaleString("en-US"):value.toLocaleString("en-US",{maximumFractionDigits:2}):"ไม่มีข้อมูล")+" "+unit;
+   bold.textContent=(Number.isFinite(value)?(label==="ประชากร"?Math.round(value).toLocaleString("en-US"):value.toLocaleString("en-US",{maximumFractionDigits:2})):"ไม่มีข้อมูล")+" "+unit;
    note.textContent="ปีข้อมูล "+(item.year||"ไม่ระบุ")+" · World Bank";
   } else {bold.textContent="ไม่มีข้อมูล";note.textContent="World Bank ยังไม่มีค่าที่เผยแพร่";}
   box.append(small,bold,note);econGrid.appendChild(box);
