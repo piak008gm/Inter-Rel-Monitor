@@ -131,7 +131,7 @@ function renderCountries() {
 function openCountry(code) {
  const c=countries.find(x=>x.iso3===code||x.name===code);if(!c)return;
  showView("countries");document.getElementById("detailName").textContent=(c.th||c.name)+" · "+c.name;
- const fields=[["รหัส ISO",c.iso2+" / "+c.iso3],["เมืองหลวง",c.capital||"ไม่มีข้อมูล"],["ภูมิภาค",c.region||"ไม่มีข้อมูล"],["กลุ่มรายได้",c.incomeLevel||"ไม่มีข้อมูล"],["พิกัดเมืองหลวง",Number.isFinite(c.lat)&&Number.isFinite(c.lng)?c.lat.toFixed(4)+", "+c.lng.toFixed(4):"ไม่มีข้อมูล"],["ประเภทเงินกู้ World Bank",c.lendingType||"ไม่มีข้อมูล"],["แหล่งข้อมูล","World Bank Open Data"],["ปรับปรุงฐานข้อมูล",c.snapshotDate||"ไม่ระบุ"]];
+ const fields=[["รหัสประเทศ (World Bank)",c.iso2+" / "+c.iso3],["เมืองหลวง",c.capital||"ไม่มีข้อมูล"],["ภูมิภาค",c.region||"ไม่มีข้อมูล"],["กลุ่มรายได้",c.incomeLevel||"ไม่มีข้อมูล"],["พิกัดเมืองหลวง",Number.isFinite(c.lat)&&Number.isFinite(c.lng)?c.lat.toFixed(4)+", "+c.lng.toFixed(4):"ไม่มีข้อมูล"],["ประเภทเงินกู้ World Bank",c.lendingType||"ไม่มีข้อมูล"],["แหล่งข้อมูล","World Bank Open Data"],["ปรับปรุงฐานข้อมูล",c.snapshotDate||"ไม่ระบุ"]];
  const grid=document.getElementById("detailFields");grid.replaceChildren();
  fields.forEach(([label,value])=>{const box=document.createElement("div");box.className="field";const small=document.createElement("small"),bold=document.createElement("b");small.textContent=label;bold.textContent=value;box.append(small,bold);grid.appendChild(box)});
  const dimensionList=document.getElementById("dimensionList");dimensionList.replaceChildren();
