@@ -198,16 +198,18 @@ function applyCountryDatabase() {
  eventSelect.value=selected;
 }
 async function fetchLatestEconomicIndicators() {
- const definitions={population:"SP.POP.TOTL",gdp:"NY.GDP.MKTP.CD",gdpPerCapita:"NY.GDP.PCAP.CD"};
+ const definitions={population:"SP.POP.TOTL",gdp:"NY.GDP.MKTP.CD",gdpPerCapita:"NY.GDP.PCAP.CD",militaryExpenditure:"MS.MIL.XPND.GD.ZS",exports:"NE.EXP.GNFS.ZS",imports:"NE.IMP.GNFS.ZS",trade:"NE.TRD.GNFS.ZS",fdiNetInflows:"BN.KLT.DINV.CD"};
  const pairs=await Promise.all(Object.entries(definitions).map(async ([key,code])=>{
   const url="https://api.worldbank.org/v2/country/all/indicator/"+code+"?format=json&mrnev=1&per_page=1000";
-  const response=await fetch(url,{headers:{Accept:"application/json"}});
-  if(!response.ok)throw new Error("World Bank indicator HTTP "+response.status);
-  const payload=await response.json();
-  if(!Array.isArray(payload)||!Array.isArray(payload[1]))throw new Error("รูปแบบตัวชี้วัดไม่ถูกต้อง: "+code);
-  const values={};
-  payload[1].forEach(row=>{const id=row.country&&row.country.id;if(id&&row.value!==null)values[id]={value:row.value,year:row.date,indicatorCode:code}});
-  return [key,values];
+  try {
+   const response=await fetch(url,{headers:{Accept:"application/json"}});
+   if(!response.ok)throw new Error("World Bank indicator HTTP "+response.status);
+   const payload=await response.json();
+   if(!Array.isArray(payload)||!Array.isArray(payload[1]))throw new Error("รูปแบบตัวชี้วัดไม่ถูกต้อง: "+code);
+   const values={};
+   payload[1].forEach(row=>{const id=row.country&&row.country.id;if(id&&row.value!==null)values[id]={value:row.value,year:row.date,indicatorCode:code}});
+   return [key,values];
+  } catch(error) {console.warn("World Bank indicator unavailable:",code,error);return [key,{}]}
  }));
  const output={};
  pairs.forEach(([key,values])=>Object.entries(values).forEach(([code,item])=>{if(!output[code])output[code]={};output[code][key]=item}));
@@ -224,6 +226,7 @@ async function refreshCountryDatabase() {
     if(Array.isArray(database.records)&&database.records.length){
      snapshotDate=database.fetchedAt||new Date().toISOString();
      normalized=database.records.map(x=>({iso3:x.worldBankCode3,iso2:x.worldBankCode2,name:x.name,th:x.nameLocal||x.name,capital:x.capital||"",region:x.region||"",regionCode:x.regionCode||"",incomeLevel:x.incomeLevel||"",incomeCode:x.incomeCode||"",lendingType:x.lendingType||"",lat:Number.isFinite(x.latitude)?x.latitude:null,lng:Number.isFinite(x.longitude)?x.longitude:null,economicIndicators:x.economicIndicators||{},snapshotDate,source:"World Bank Open Data",sourceUrl:x.sourceUrl||database.sourceUrl}));
+     if(Number(database.schemaVersion||0)<3){const fresh=await fetchLatestEconomicIndicators();normalized.forEach(c=>c.economicIndicators={...(c.economicIndicators||{}),...(fresh[c.iso3]||{})});}
     }
    }
   } catch(e) {}
@@ -235,8 +238,9 @@ async function refreshCountryDatabase() {
    if(!source.length)throw new Error("ไม่พบข้อมูลประเทศที่ใช้งานได้");
    let thaiNames={};
    try {const tr=await fetch("https://api.worldbank.org/v2/th/country?format=json&per_page=400",{headers:{Accept:"application/json"}});if(tr.ok){const tp=await tr.json();if(Array.isArray(tp)&&Array.isArray(tp[1]))thaiNames=Object.fromEntries(tp[1].filter(x=>x&&x.id&&x.name).map(x=>[x.id,x.name]))}} catch(e) {}
+   const fresh=await fetchLatestEconomicIndicators();
    snapshotDate=new Date().toISOString();
-   normalized=source.map(x=>({iso3:x.id,iso2:x.iso2Code,name:x.name,th:thaiNames[x.id]||x.name,capital:x.capitalCity||"",region:x.region.value.trim(),regionCode:x.region.id||"",incomeLevel:x.incomeLevel?.value||"",incomeCode:x.incomeLevel?.id||"",lendingType:x.lendingType?.value||"",lat:x.latitude!==""?Number(x.latitude):null,lng:x.longitude!==""?Number(x.longitude):null,snapshotDate,source:"World Bank Open Data",sourceUrl:"https://api.worldbank.org/v2/country/"+x.iso2Code+"?format=json"}));
+   normalized=source.map(x=>({iso3:x.id,iso2:x.iso2Code,name:x.name,th:thaiNames[x.id]||x.name,capital:x.capitalCity||"",region:x.region.value.trim(),regionCode:x.region.id||"",incomeLevel:x.incomeLevel?.value||"",incomeCode:x.incomeLevel?.id||"",lendingType:x.lendingType?.value||"",lat:x.latitude!==""?Number(x.latitude):null,lng:x.longitude!==""?Number(x.longitude):null,economicIndicators:fresh[x.id]||{},snapshotDate,source:"World Bank Open Data",sourceUrl:"https://api.worldbank.org/v2/country/"+x.iso2Code+"?format=json"}));
   }
   if(!normalized||!normalized.length)throw new Error("ไม่พบข้อมูลประเทศ");
   localStorage.setItem("irm_country_database_v1",JSON.stringify({updatedAt:snapshotDate,source:"World Bank Open Data",count:normalized.length,countries:normalized}));
