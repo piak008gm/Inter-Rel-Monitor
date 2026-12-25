@@ -7,13 +7,13 @@ A lightweight first release focused on ease of use. The initial version is a sta
 3. **Country Profiles** — basic country information and six relationship-assessment dimensions.
 4. **Situation Monitor** — a lightweight manual event register. Users only need to enter an event summary and source URL; country is optional, while date and the initial review status are set automatically.
 
-The country directory is loaded from the World Bank Country API. It includes country/economy codes, names, capital cities, geographic coordinates, World Bank regions, income groups, and lending classifications. Aggregate rows are excluded. Thai-language names are used when the API provides them; otherwise the English name is retained. The first load is cached in the current browser (localStorage), and users can refresh it manually. If the API is unavailable, the app uses a small fallback list or the last cached copy. This browser cache is not a shared repository database and does not synchronize across devices.
+The country directory is sourced from the World Bank Country API. It includes World Bank country/economy identifiers (which may fall back to World Bank codes where ISO codes are unavailable), names, capital cities, geographic coordinates, World Bank regions, income groups, and lending classifications. Aggregate rows are excluded. Thai-language names are used when the API provides them; otherwise the English name is retained. The app first looks for the shared static snapshot at `data/countries.json`, then falls back to the World Bank API, and caches the retrieved copy in the current browser (localStorage). Users can refresh the database manually. If online sources are unavailable, the app uses the last cached copy or a small fallback list.
 
 ## V1 design principles
 
 - Keep the interface responsive and easy to understand on desktop and mobile.
 - Keep the application static and lightweight; do not require a database or server to open the first version.
-- Use World Bank country metadata as the initial country directory, with a browser cache and a small offline fallback.
+- Use a shared World Bank country metadata snapshot (`data/countries.json`) with browser cache and an offline fallback.
 - Show assessment dimensions as **not assessed** until evidence and a review process are available.
 - Do not invent relationship scores, news, or events.
 - Keep the map on an English-language OpenStreetMap basemap.
@@ -33,7 +33,11 @@ These can be considered for later versions after the V1 workflow has been tested
 
 ## Run locally
 
-Open `index.html` in a browser. An internet connection is required for Leaflet, OpenStreetMap map tiles, and the initial World Bank data retrieval. The browser stores a local cached copy after a successful retrieval.
+Open `index.html` in a browser. An internet connection is required for Leaflet and OpenStreetMap map tiles. If the static snapshot is not yet present, the app attempts to retrieve country metadata directly from the World Bank API. The browser stores a local cached copy after a successful retrieval.
+
+## Refresh the shared country database
+
+The repository includes `scripts/update_country_database.py` and `.github/workflows/refresh-country-database.yml`. The workflow can be run manually from GitHub Actions and is configured for a weekly refresh. It writes `data/countries.json`, which the app uses as its shared static snapshot. The scheduled workflow becomes active on the repository's default branch after this change is merged there. Until the first successful workflow run creates the snapshot, the app falls back to the World Bank API and then to its browser cache.
 
 ## Deploy to Cloudflare Pages
 
