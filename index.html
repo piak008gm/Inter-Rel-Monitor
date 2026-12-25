@@ -208,7 +208,8 @@ document.getElementById("eventForm").addEventListener("submit",e=>{
  e.target.reset();setEventMessage("บันทึกแล้ว โดยตั้งสถานะเป็นรอตรวจสอบ");renderEvents();
 });
 renderEvents();
-maps.dash=initMap("mapDash");maps.full=initMap("mapFull");refreshCountryDatabase();
+maps.dash=initMap("mapDash");maps.full=initMap("mapFull");
+const initialCountryCache=loadCountryDatabase();countries=initialCountryCache&&initialCountryCache.countries&&initialCountryCache.countries.length?initialCountryCache.countries:fallbackCountries;applyCountryDatabase();refreshCountryDatabase();
 document.getElementById("refreshCountryData").addEventListener("click",refreshCountryDatabase);
 document.getElementById("countrySearch").addEventListener("input",renderCountries);
 document.getElementById("countryRegion").addEventListener("change",renderCountries);
