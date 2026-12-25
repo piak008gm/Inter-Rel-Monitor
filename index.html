@@ -96,7 +96,15 @@ document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",(
 document.getElementById("menuBtn").addEventListener("click",toggleSidebar);document.getElementById("sidebarBackdrop").addEventListener("click",closeSidebar);document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSidebar()});
 function initMap(id) {
  const m=L.map(id).setView([22,105],2);
- L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:'&copy; OpenStreetMap'}).addTo(m);
+ const primaryTiles=L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",{maxZoom:19,subdomains:"abcd",attribution:'&copy; OpenStreetMap contributors &copy; CARTO'}).addTo(m);
+ let fallbackActivated=false;
+ primaryTiles.on("tileerror",()=>{
+  if(fallbackActivated)return;
+  fallbackActivated=true;
+  const fallbackTiles=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,attribution:"Tiles &copy; Esri"});
+  fallbackTiles.addTo(m);
+  m.removeLayer(primaryTiles);
+ });
  return m;
 }
 function renderMapMarkers() {
