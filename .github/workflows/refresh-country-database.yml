@@ -2,6 +2,12 @@ name: Refresh country database
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - v1-simple-mvp
+    paths:
+      - "scripts/update_country_database.py"
+      - ".github/workflows/refresh-country-database.yml"
   schedule:
     - cron: "15 2 * * 1"
 
