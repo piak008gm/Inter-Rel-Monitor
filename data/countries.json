@@ -36,7 +36,7 @@
       "label": "Foreign direct investment, net (BoP, current US$)"
     }
   },
-  "fetchedAt": "2026-12-25T07:24:05.965724+00:00",
+  "fetchedAt": "2026-12-28T09:53:14.741872+00:00",
   "recordCount": 217,
   "records": [
     {
@@ -84,8 +84,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 83.763025087768,
-          "year": "2024",
+          "value": 66.9995780621951,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -142,8 +142,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 79.6074372938384,
-          "year": "2025",
+          "value": 81.8705492065587,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -200,8 +200,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 38.9789440161631,
-          "year": "2025",
+          "value": 43.7397984507007,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -253,11 +253,7 @@
           "year": "2022",
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
-        "trade": {
-          "value": 124.684270952928,
-          "year": "2022",
-          "indicatorCode": "NE.TRD.GNFS.ZS"
-        },
+        "trade": null,
         "fdiNetInflows": null
       },
       "source": "World Bank Open Data",
@@ -350,8 +346,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 34.9040244472812,
-          "year": "2025",
+          "value": 53.6070126498686,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -403,11 +399,7 @@
           "year": "2022",
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
-        "trade": {
-          "value": 118.302584056113,
-          "year": "2022",
-          "indicatorCode": "NE.TRD.GNFS.ZS"
-        },
+        "trade": null,
         "fdiNetInflows": {
           "value": -291293580.37037,
           "year": "2025",
@@ -462,8 +454,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 30.3477906782891,
-          "year": "2025",
+          "value": 26.3396152786159,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -520,8 +512,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 105.890841951488,
-          "year": "2025",
+          "value": 123.829217723696,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -574,8 +566,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 154.778547360429,
-          "year": "2025",
+          "value": 153.719076042628,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -632,8 +624,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 46.3267107819478,
-          "year": "2025",
+          "value": 49.29916644763,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -690,8 +682,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 107.357449434691,
-          "year": "2025",
+          "value": 114.954600212607,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -748,8 +740,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 79.8295815452306,
-          "year": "2025",
+          "value": 83.5358861156321,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -802,8 +794,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 76.8344880856278,
-          "year": "2025",
+          "value": 76.3693555515117,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -860,8 +852,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 157.480869430187,
-          "year": "2024",
+          "value": 157.447854682297,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -918,8 +910,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 27.9505840425563,
-          "year": "2025",
+          "value": 30.9829714104596,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -1018,8 +1010,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 112.107625821378,
-          "year": "2025",
+          "value": 131.584674884961,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -1076,8 +1068,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 152.917788719365,
-          "year": "2025",
+          "value": 165.987440736442,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -1134,8 +1126,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 104.437693329306,
-          "year": "2025",
+          "value": 106.915969751299,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -1192,8 +1184,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 50.9722110329922,
-          "year": "2025",
+          "value": 55.9474044592802,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -1246,8 +1238,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 80.0987261146497,
-          "year": "2025",
+          "value": 77.6465295570053,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -1300,8 +1292,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 104.626485312878,
-          "year": "2025",
+          "value": 81.7366278539811,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -1358,8 +1350,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 46.9778716148403,
-          "year": "2024",
+          "value": 49.6083255594597,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -1416,8 +1408,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 92.3962849280757,
-          "year": "2025",
+          "value": 99.732839521041,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -1474,8 +1466,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 68.9572224329786,
-          "year": "2025",
+          "value": 70.1128327324509,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -1532,8 +1524,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 35.2914822615074,
-          "year": "2025",
+          "value": 33.6662298301438,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -1620,8 +1612,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 123.896829457702,
-          "year": "2025",
+          "value": 136.86343465048,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -1678,8 +1670,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 102.724346329684,
-          "year": "2025",
+          "value": 119.772405770352,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -1736,8 +1728,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 65.0029506969427,
-          "year": "2025",
+          "value": 63.1530435873964,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -1840,8 +1832,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 95.3284601191981,
-          "year": "2025",
+          "value": 95.0324943346692,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -1898,8 +1890,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 136.089748673383,
-          "year": "2025",
+          "value": 133.831602479025,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -1956,8 +1948,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 33.8678424319777,
-          "year": "2025",
+          "value": 37.8903321242578,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -2014,8 +2006,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 63.5179278559448,
-          "year": "2025",
+          "value": 66.5745425015033,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -2067,11 +2059,7 @@
           "year": "2020",
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
-        "trade": {
-          "value": 105.472789465325,
-          "year": "2020",
-          "indicatorCode": "NE.TRD.GNFS.ZS"
-        },
+        "trade": null,
         "fdiNetInflows": {
           "value": -4918909398.10443,
           "year": "2024",
@@ -2126,8 +2114,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 39.3204619594207,
-          "year": "2025",
+          "value": 31.652361905375,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -2184,8 +2172,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 43.2869187148433,
-          "year": "2025",
+          "value": 46.8626488759728,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -2280,8 +2268,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 64.984377042281,
-          "year": "2025",
+          "value": 60.6766444736157,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -2338,8 +2326,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 37.9563878652794,
-          "year": "2025",
+          "value": 36.7391496938028,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -2396,8 +2384,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 35.4277340271068,
-          "year": "2025",
+          "value": 40.1333165322581,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -2450,8 +2438,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 37.6828073478513,
-          "year": "2025",
+          "value": 45.1701804944638,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -2508,8 +2496,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 85.0866610486813,
-          "year": "2025",
+          "value": 86.7400581798289,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -2566,8 +2554,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 91.6690172364453,
-          "year": "2025",
+          "value": 96.2103944039618,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -2624,8 +2612,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 71.4919046503354,
-          "year": "2025",
+          "value": 71.4380310340536,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -2682,8 +2670,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 54.5579069336573,
-          "year": "2025",
+          "value": 48.8170039103332,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -2740,8 +2728,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 101.437034771346,
-          "year": "2025",
+          "value": 106.751425493575,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -2798,8 +2786,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 124.863238865053,
-          "year": "2024",
+          "value": 120.533878427187,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": null
@@ -2847,11 +2835,7 @@
           "year": "2018",
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
-        "trade": {
-          "value": 155.268858771687,
-          "year": "2018",
-          "indicatorCode": "NE.TRD.GNFS.ZS"
-        },
+        "trade": null,
         "fdiNetInflows": {
           "value": -129337585.821229,
           "year": "2023",
@@ -2906,8 +2890,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 191.602142920902,
-          "year": "2025",
+          "value": 186.682703592831,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -2964,8 +2948,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 128.039437374276,
-          "year": "2025",
+          "value": 131.892598295876,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -3022,8 +3006,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 127.576219545293,
-          "year": "2025",
+          "value": 129.119231113415,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -3080,8 +3064,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 238.73589565258,
-          "year": "2025",
+          "value": 285.902043800644,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -3180,8 +3164,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 51.4949057079303,
-          "year": "2025",
+          "value": 49.8436131764417,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -3238,8 +3222,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 59.3567812036511,
-          "year": "2025",
+          "value": 57.1626938264309,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -3296,8 +3280,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 49.4646066982058,
-          "year": "2025",
+          "value": 40.4504007720031,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -3354,8 +3338,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 88.1580664327311,
-          "year": "2025",
+          "value": 79.8122651787866,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -3412,8 +3396,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 74.9321719146879,
-          "year": "2025",
+          "value": 60.6886626813037,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -3469,11 +3453,7 @@
           "year": "2011",
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
-        "trade": {
-          "value": 47.3937901188684,
-          "year": "2011",
-          "indicatorCode": "NE.TRD.GNFS.ZS"
-        },
+        "trade": null,
         "fdiNetInflows": {
           "value": -27875536.9415808,
           "year": "2000",
@@ -3528,8 +3508,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 155.328072856447,
-          "year": "2025",
+          "value": 155.647907794485,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -3586,8 +3566,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 107.589683081827,
-          "year": "2025",
+          "value": 99.7572246200038,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -3644,8 +3624,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 33.4597826560583,
-          "year": "2025",
+          "value": 20.5982015072652,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -3698,8 +3678,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 110.556094516394,
-          "year": "2025",
+          "value": 113.713778916146,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": null
@@ -3752,8 +3732,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 118.359963714547,
-          "year": "2024",
+          "value": 126.019119582296,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -3810,8 +3790,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 84.1924459601892,
-          "year": "2025",
+          "value": 85.7858360679781,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -3868,8 +3848,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 67.9747342736055,
-          "year": "2025",
+          "value": 70.5357357105573,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -3922,8 +3902,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 60.8528726175785,
-          "year": "2025",
+          "value": 71.672203765227,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -3980,8 +3960,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 74.0505321830906,
-          "year": "2025",
+          "value": 85.1491803677802,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -4038,8 +4018,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 37.3478721325199,
-          "year": "2025",
+          "value": 39.9620173467122,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -4096,8 +4076,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 97.2590982913295,
-          "year": "2025",
+          "value": 107.151179161579,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -4154,8 +4134,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 77.9662494950008,
-          "year": "2025",
+          "value": 82.2089435078838,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -4212,8 +4192,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 63.5050540992504,
-          "year": "2025",
+          "value": 63.7902540143789,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -4300,8 +4280,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 83.4516228818392,
-          "year": "2025",
+          "value": 92.4710882947018,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -4445,11 +4425,7 @@
           "year": "2022",
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
-        "trade": {
-          "value": 71.8668596237337,
-          "year": "2022",
-          "indicatorCode": "NE.TRD.GNFS.ZS"
-        },
+        "trade": null,
         "fdiNetInflows": null
       },
       "source": "World Bank Open Data",
@@ -4500,8 +4476,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 46.527609355823,
-          "year": "2025",
+          "value": 48.3297978472591,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -4558,8 +4534,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 51.1848822206553,
-          "year": "2025",
+          "value": 48.2951290333978,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -4616,8 +4592,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 40.9197671019825,
-          "year": "2025",
+          "value": 42.4372510430948,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -4673,11 +4649,7 @@
           "year": "2005",
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
-        "trade": {
-          "value": 194.350757310172,
-          "year": "2005",
-          "indicatorCode": "NE.TRD.GNFS.ZS"
-        },
+        "trade": null,
         "fdiNetInflows": {
           "value": 1141888964.52568,
           "year": "2023",
@@ -4732,8 +4704,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 15.8854793452678,
-          "year": "2025",
+          "value": 25.2478984941791,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -4790,8 +4762,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 91.507337541504,
-          "year": "2025",
+          "value": 98.7919798336365,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -4844,8 +4816,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 396.938834653766,
-          "year": "2025",
+          "value": 353.194608900413,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -4902,8 +4874,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 140.779303903333,
-          "year": "2025",
+          "value": 158.618825607913,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -4960,8 +4932,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 82.9786327455408,
-          "year": "2025",
+          "value": 87.3571085805247,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -5018,8 +4990,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 46.6671285681861,
-          "year": "2025",
+          "value": 46.1805433988988,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -5076,8 +5048,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 43.3912070511204,
-          "year": "2025",
+          "value": 41.4604765447231,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -5134,8 +5106,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 52.6637572618075,
-          "year": "2025",
+          "value": 49.3935500960203,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -5192,8 +5164,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 85.6864714242814,
-          "year": "2025",
+          "value": 76.1636970912373,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -5250,8 +5222,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 256.206683304315,
-          "year": "2025",
+          "value": 242.218262152307,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -5346,8 +5318,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 53.6987905905387,
-          "year": "2025",
+          "value": 57.4904065605257,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -5404,8 +5376,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 61.8279052672127,
-          "year": "2025",
+          "value": 64.3669124955504,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -5508,8 +5480,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 44.8529388577573,
-          "year": "2024",
+          "value": 43.5950833802735,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -5565,11 +5537,7 @@
           "year": "2007",
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
-        "trade": {
-          "value": 145.994246288526,
-          "year": "2007",
-          "indicatorCode": "NE.TRD.GNFS.ZS"
-        },
+        "trade": null,
         "fdiNetInflows": {
           "value": -1833943661.97183,
           "year": "2025",
@@ -5624,8 +5592,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 55.7686458417856,
-          "year": "2025",
+          "value": 62.3342837675021,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -5682,8 +5650,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 37.5210445911226,
-          "year": "2025",
+          "value": 40.9337677377556,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -5736,8 +5704,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 103.729869071145,
-          "year": "2025",
+          "value": 107.425857400761,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -5824,8 +5792,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 86.5088355148709,
-          "year": "2025",
+          "value": 82.1185152301332,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -5882,8 +5850,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 124.244911250614,
-          "year": "2025",
+          "value": 109.951851577902,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -5940,8 +5908,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 93.9909162684119,
-          "year": "2024",
+          "value": 96.0343509693162,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -5998,8 +5966,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 92.4074476416439,
-          "year": "2025",
+          "value": 132.373403912336,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -6055,11 +6023,7 @@
           "year": "2016",
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
-        "trade": {
-          "value": 75.0918909204124,
-          "year": "2016",
-          "indicatorCode": "NE.TRD.GNFS.ZS"
-        },
+        "trade": null,
         "fdiNetInflows": {
           "value": -1366445457.83204,
           "year": "2025",
@@ -6114,8 +6078,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 126.930170393691,
-          "year": "2025",
+          "value": 133.603773413792,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -6172,8 +6136,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 86.3158972459363,
-          "year": "2025",
+          "value": 107.519209370074,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -6230,8 +6194,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 157.320244880583,
-          "year": "2025",
+          "value": 140.851901994474,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -6334,8 +6298,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 166.870351410125,
-          "year": "2025",
+          "value": 160.905144140701,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -6430,8 +6394,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 139.73813831094,
-          "year": "2025",
+          "value": 145.440488372333,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -6488,8 +6452,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 349.886879178876,
-          "year": "2025",
+          "value": 402.566968197345,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -6542,8 +6506,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 140.010273328414,
-          "year": "2025",
+          "value": 145.875407376401,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -6600,8 +6564,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 54.2413699999803,
-          "year": "2025",
+          "value": 62.7622147594312,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -6658,8 +6622,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 42.9279484279634,
-          "year": "2025",
+          "value": 41.2451895741986,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -6716,8 +6680,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 138.97925035265,
-          "year": "2025",
+          "value": 132.49855746237,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -6770,8 +6734,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 149.020387451096,
-          "year": "2025",
+          "value": 149.371693560124,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -6828,8 +6792,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 51.2484594460712,
-          "year": "2025",
+          "value": 57.6291572269296,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -6886,8 +6850,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 241.53474257904,
-          "year": "2025",
+          "value": 253.306662102675,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -6940,8 +6904,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 124.626485103935,
-          "year": "2025",
+          "value": 117.953210985615,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -6998,8 +6962,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 97.7867320505962,
-          "year": "2025",
+          "value": 92.1654445146742,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -7056,8 +7020,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 134.394410033703,
-          "year": "2025",
+          "value": 140.349120869005,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -7114,8 +7078,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 80.678944347017,
-          "year": "2025",
+          "value": 74.1519381465131,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -7168,8 +7132,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 90.7641544949733,
-          "year": "2025",
+          "value": 95.4238990750727,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -7226,8 +7190,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 92.6661727857921,
-          "year": "2025",
+          "value": 93.9946211488052,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -7322,8 +7286,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 130.707440813275,
-          "year": "2025",
+          "value": 142.864246599181,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -7380,8 +7344,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 105.212796796579,
-          "year": "2025",
+          "value": 116.806669538329,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -7438,8 +7402,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 92.7702634750241,
-          "year": "2025",
+          "value": 92.7522574522006,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -7496,8 +7460,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 90.1981143985954,
-          "year": "2025",
+          "value": 106.058613430022,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -7600,8 +7564,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 108.580501175662,
-          "year": "2025",
+          "value": 109.817599670581,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -7654,8 +7618,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 165.441176470588,
-          "year": "2025",
+          "value": 135,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -7712,8 +7676,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 42.5520448428369,
-          "year": "2025",
+          "value": 41.5701502932467,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -7770,8 +7734,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 152.733818050725,
-          "year": "2025",
+          "value": 165.030429478933,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -7824,8 +7788,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 42.4498343799235,
-          "year": "2025",
+          "value": 51.6307347217069,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -7882,8 +7846,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 50.6607664427853,
-          "year": "2024",
+          "value": 49.8655041498497,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -7940,8 +7904,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 96.4497477348939,
-          "year": "2025",
+          "value": 105.019526373704,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -7998,8 +7962,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 29.8732017734009,
-          "year": "2025",
+          "value": 30.7176535069056,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -8055,11 +8019,7 @@
           "year": "1960",
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
-        "trade": {
-          "value": 26.1665128655299,
-          "year": "1960",
-          "indicatorCode": "NE.TRD.GNFS.ZS"
-        },
+        "trade": null,
         "fdiNetInflows": {
           "value": -2818890681.75757,
           "year": "2025",
@@ -8114,8 +8074,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 133.264208012927,
-          "year": "2025",
+          "value": 147.90759149243,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -8167,11 +8127,7 @@
           "year": "2022",
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
-        "trade": {
-          "value": 93.1569343065693,
-          "year": "2022",
-          "indicatorCode": "NE.TRD.GNFS.ZS"
-        },
+        "trade": null,
         "fdiNetInflows": null
       },
       "source": "World Bank Open Data",
@@ -8222,8 +8178,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 79.0528319312867,
-          "year": "2025",
+          "value": 77.401189583706,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -8280,8 +8236,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 108.864843607605,
-          "year": "2025",
+          "value": 106.446731102604,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -8338,8 +8294,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 27.215097355512,
-          "year": "2025",
+          "value": 28.4423690593867,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -8392,8 +8348,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 108.1602511413,
-          "year": "2025",
+          "value": 107.389276910851,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -8450,8 +8406,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 83.5327583656649,
-          "year": "2025",
+          "value": 88.3441913667403,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -8507,11 +8463,7 @@
           "year": "2004",
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
-        "trade": {
-          "value": 131.082911016249,
-          "year": "2004",
-          "indicatorCode": "NE.TRD.GNFS.ZS"
-        },
+        "trade": null,
         "fdiNetInflows": {
           "value": 1713154069.05328,
           "year": "2025",
@@ -8566,8 +8518,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 76.4780703309698,
-          "year": "2025",
+          "value": 82.5777252296516,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -8624,8 +8576,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 51.8154829678647,
-          "year": "2025",
+          "value": 50.9070307213493,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -8682,8 +8634,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 66.7936073396814,
-          "year": "2025",
+          "value": 67.4199704913673,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -8740,8 +8692,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 97.2631873063094,
-          "year": "2025",
+          "value": 110.024935041815,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -8798,8 +8750,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 86.056925444125,
-          "year": "2025",
+          "value": 93.1300623816788,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -8852,8 +8804,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 90.4580438617492,
-          "year": "2025",
+          "value": 101.657550951677,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": null
@@ -8905,11 +8857,7 @@
           "year": "2022",
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
-        "trade": {
-          "value": 99.3442719226032,
-          "year": "2022",
-          "indicatorCode": "NE.TRD.GNFS.ZS"
-        },
+        "trade": null,
         "fdiNetInflows": {
           "value": 310989010.989011,
           "year": "2025",
@@ -8964,8 +8912,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 75.4564569699419,
-          "year": "2025",
+          "value": 83.5219730515288,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -9022,8 +8970,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 33.7100508676169,
-          "year": "2025",
+          "value": 41.3395116492938,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -9080,8 +9028,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 56.673349749538,
-          "year": "2025",
+          "value": 66.8925839339472,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -9134,8 +9082,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 70.6296323498584,
-          "year": "2025",
+          "value": 80.8405125709078,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -9242,8 +9190,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 46.5686308941032,
-          "year": "2025",
+          "value": 46.9745787336632,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -9300,8 +9248,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 57.993354034796,
-          "year": "2025",
+          "value": 55.7974682325487,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -9358,8 +9306,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 64.2130409014783,
-          "year": "2025",
+          "value": 62.707324663352,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -9416,8 +9364,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 111.350519410143,
-          "year": "2025",
+          "value": 114.482693906687,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -9474,8 +9422,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 172.28733997155,
-          "year": "2025",
+          "value": 183.842116553333,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -9532,8 +9480,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 49.0960746822456,
-          "year": "2025",
+          "value": 55.286796968766,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -9590,8 +9538,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 320.306025413626,
-          "year": "2025",
+          "value": 323.7012199919,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -9690,8 +9638,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 170.342496403331,
-          "year": "2025",
+          "value": 181.39087235645,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -9748,8 +9696,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 150.47618486928,
-          "year": "2025",
+          "value": 160.273497030546,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -9802,8 +9750,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 111.352972154204,
-          "year": "2024",
+          "value": 101.134531825762,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -9860,8 +9808,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 95.0052894060753,
-          "year": "2025",
+          "value": 90.421489794115,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": null
@@ -9914,8 +9862,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 57.6005256746224,
-          "year": "2025",
+          "value": 62.6539364721958,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -9971,11 +9919,7 @@
           "year": "2015",
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
-        "trade": {
-          "value": 65.5513491845003,
-          "year": "2015",
-          "indicatorCode": "NE.TRD.GNFS.ZS"
-        },
+        "trade": null,
         "fdiNetInflows": {
           "value": 2210000,
           "year": "2019",
@@ -10030,8 +9974,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 69.1044797315049,
-          "year": "2025",
+          "value": 71.8626297136159,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -10088,8 +10032,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 41.8090026525631,
-          "year": "2025",
+          "value": 43.347668119325,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -10310,8 +10254,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 2.38193028386231,
-          "year": "2025",
+          "value": 2.47372878267665,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -10363,11 +10307,7 @@
           "year": "2010",
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
-        "trade": {
-          "value": 90.9613941465855,
-          "year": "2010",
-          "indicatorCode": "NE.TRD.GNFS.ZS"
-        },
+        "trade": null,
         "fdiNetInflows": {
           "value": -2052666674.42251,
           "year": "2025",
@@ -10422,8 +10362,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 102.883593802326,
-          "year": "2025",
+          "value": 107.619709443974,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -10480,8 +10420,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 147.162051317959,
-          "year": "2025",
+          "value": 129.7371945484,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -10537,11 +10477,7 @@
           "year": "2022",
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
-        "trade": {
-          "value": 35.4372421451582,
-          "year": "2022",
-          "indicatorCode": "NE.TRD.GNFS.ZS"
-        },
+        "trade": null,
         "fdiNetInflows": {
           "value": -1469196863.48146,
           "year": "2010",
@@ -10596,8 +10532,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 59.0899316296485,
-          "year": "2024",
+          "value": 65.6347010367354,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -10654,8 +10590,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 37.1697050225275,
-          "year": "2025",
+          "value": 35.8543328202194,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -10712,8 +10648,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 138.5529927256,
-          "year": "2025",
+          "value": 128.792359690165,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -10770,8 +10706,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 89.3685972945311,
-          "year": "2025",
+          "value": 89.0424955968474,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -10828,8 +10764,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 61.2582915205735,
-          "year": "2025",
+          "value": 59.9291777017427,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -10882,8 +10818,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 80.8593454057903,
-          "year": "2025",
+          "value": 79.2173481541578,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -10986,8 +10922,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 102.615558770255,
-          "year": "2025",
+          "value": 112.084094380534,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -11044,8 +10980,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 49.7483973886388,
-          "year": "2025",
+          "value": 65.6832084738667,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -11102,8 +11038,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 28.1332539416811,
-          "year": "2025",
+          "value": 34.1794035540188,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": null
@@ -11240,8 +11176,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 50.1990176084385,
-          "year": "2025",
+          "value": 33.3416963302219,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -11298,8 +11234,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 77.1802739924807,
-          "year": "2025",
+          "value": 77.5096141935657,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -11356,8 +11292,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 224.496565614468,
-          "year": "2025",
+          "value": 199.817428396134,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -11414,8 +11350,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 61.2843945695222,
-          "year": "2025",
+          "value": 64.5951520470669,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -11472,8 +11408,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 25.0160172978284,
-          "year": "2024",
+          "value": 24.9292981752847,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -11530,8 +11466,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 49.7171497188849,
-          "year": "2025",
+          "value": 52.3273108387018,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -11588,8 +11524,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 50.2522829168411,
-          "year": "2025",
+          "value": 55.7171505765405,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -11642,8 +11578,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 73.3835043414732,
-          "year": "2024",
+          "value": 78.0648945040347,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -11700,8 +11636,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 25.0115313779011,
-          "year": "2025",
+          "value": 28.0944323171165,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -11758,8 +11694,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 190.336808817292,
-          "year": "2025",
+          "value": 164.995585455876,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -11811,11 +11747,7 @@
           "year": "2022",
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
-        "trade": {
-          "value": 205.629280821918,
-          "year": "2022",
-          "indicatorCode": "NE.TRD.GNFS.ZS"
-        },
+        "trade": null,
         "fdiNetInflows": null
       },
       "source": "World Bank Open Data",
@@ -11862,8 +11794,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 74.7604429402753,
-          "year": "2025",
+          "value": 76.173457614931,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -11919,11 +11851,7 @@
           "year": "2018",
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
-        "trade": {
-          "value": 56.0778227215077,
-          "year": "2018",
-          "indicatorCode": "NE.TRD.GNFS.ZS"
-        },
+        "trade": null,
         "fdiNetInflows": {
           "value": 15444808.3545508,
           "year": "2015",
@@ -11978,8 +11906,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 85.3576657876074,
-          "year": "2025",
+          "value": 78.2418870451485,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
@@ -12036,8 +11964,8 @@
           "indicatorCode": "NE.IMP.GNFS.ZS"
         },
         "trade": {
-          "value": 38.8212880428088,
-          "year": "2025",
+          "value": 40.2912612046942,
+          "year": "2023",
           "indicatorCode": "NE.TRD.GNFS.ZS"
         },
         "fdiNetInflows": {
